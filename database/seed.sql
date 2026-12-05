@@ -260,13 +260,13 @@ INSERT INTO prescription_items (prescription_id, medicine_id, dose, frequency, d
 -- ---------------------------------------------------------------------
 -- 7. PHARMACY ORDERS  (unit_price copied at order time)
 -- ---------------------------------------------------------------------
-INSERT INTO orders (id, patient_id, prescription_id, total_amount, status, created_at) VALUES
-(1, 1, 2,    165.00, 'DELIVERED', NOW() - INTERVAL '3 days'),
-(2, 2, 3,    141.00, 'PENDING',   NOW() - INTERVAL '1 day'),
-(3, 4, 6,    330.00, 'DELIVERED', NOW() - INTERVAL '5 days'),
-(4, 5, NULL, 238.00, 'PENDING',   NOW() - INTERVAL '2 hours'),
-(5, 3, 4,    212.00, 'DELIVERED', NOW() - INTERVAL '3 days'),
-(6, 6, NULL,  35.00, 'CANCELLED', NOW() - INTERVAL '2 days');
+INSERT INTO orders (id, patient_id, prescription_id, total_amount, status, created_at, updated_at) VALUES
+(1, 1, 2,    165.00, 'DELIVERED', NOW() - INTERVAL '3 days',  NOW() - INTERVAL '2 days 18 hours'),
+(2, 2, 3,    141.00, 'PENDING',   NOW() - INTERVAL '1 day',   NOW() - INTERVAL '1 day'),
+(3, 4, 6,    330.00, 'DELIVERED', NOW() - INTERVAL '5 days',  NOW() - INTERVAL '4 days 20 hours'),
+(4, 5, NULL, 238.00, 'PENDING',   NOW() - INTERVAL '2 hours', NOW() - INTERVAL '2 hours'),
+(5, 3, 4,    212.00, 'DELIVERED', NOW() - INTERVAL '3 days',  NOW() - INTERVAL '2 days 20 hours'),
+(6, 6, NULL,  35.00, 'CANCELLED', NOW() - INTERVAL '2 days',  NOW() - INTERVAL '1 day 23 hours');
 
 INSERT INTO order_items (order_id, medicine_id, quantity, unit_price) VALUES
 (1,  1,  9,   2.00), (1,  2,  5,   3.00), (1, 13,  6,  22.00),   -- 18 + 15 + 132 = 165
@@ -290,14 +290,14 @@ INSERT INTO lab_tests (id, name, description, price, turnaround_hours) VALUES
 (8, 'Urine Routine',                  'Physical, chemical and microscopic urine exam',    200, 12);
 
 INSERT INTO lab_bookings (patient_id, lab_test_id, ordered_by_doctor_id, prescription_id,
-                          booking_date, price, status, report_url, created_at) VALUES
-(1, 2, 1,    1,    CURRENT_DATE - 5, 600, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '6 days'),
-(1, 3, NULL, NULL, CURRENT_DATE + 3, 500, 'BOOKED',           NULL,                                     NOW() - INTERVAL '1 day'),
-(2, 1, NULL, NULL, CURRENT_DATE - 1, 350, 'SAMPLE_COLLECTED', NULL,                                     NOW() - INTERVAL '2 days'),
-(4, 3, 5,    6,    CURRENT_DATE - 5, 500, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '6 days'),
-(5, 5, NULL, NULL, CURRENT_DATE + 1, 550, 'BOOKED',           NULL,                                     NOW() - INTERVAL '3 hours'),
-(3, 1, 3,    4,    CURRENT_DATE - 3, 350, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '4 days'),
-(6, 6, NULL, NULL, CURRENT_DATE - 2, 1200,'SAMPLE_COLLECTED', NULL,                                     NOW() - INTERVAL '3 days');
+                          booking_date, price, status, report_url, created_at, updated_at) VALUES
+(1, 2, 1,    1,    CURRENT_DATE - 5, 600, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '6 days',  NOW() - INTERVAL '4 days'),
+(1, 3, NULL, NULL, CURRENT_DATE + 3, 500, 'BOOKED',           NULL,                                     NOW() - INTERVAL '1 day',   NOW() - INTERVAL '1 day'),
+(2, 1, NULL, NULL, CURRENT_DATE - 1, 350, 'SAMPLE_COLLECTED', NULL,                                     NOW() - INTERVAL '2 days',  NOW() - INTERVAL '1 day'),
+(4, 3, 5,    6,    CURRENT_DATE - 5, 500, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '6 days',  NOW() - INTERVAL '4 days'),
+(5, 5, NULL, NULL, CURRENT_DATE + 1, 550, 'BOOKED',           NULL,                                     NOW() - INTERVAL '3 hours', NOW() - INTERVAL '3 hours'),
+(3, 1, 3,    4,    CURRENT_DATE - 3, 350, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '4 days',  NOW() - INTERVAL '2 days'),
+(6, 6, NULL, NULL, CURRENT_DATE - 2, 1200,'SAMPLE_COLLECTED', NULL,                                     NOW() - INTERVAL '3 days',  NOW() - INTERVAL '2 days');
 
 -- ---------------------------------------------------------------------
 -- 9. REVIEWS  (only for COMPLETED visits; one per visit)
