@@ -1,0 +1,27 @@
+// Central router: every feature module is mounted here under /api.
+import { Router } from 'express';
+import { checkDatabaseConnection } from '../config/db.js';
+import { sendSuccess } from '../utils/response.js';
+
+const router = Router();
+
+// GET /api/health - is the API up, and can it reach the database?
+router.get('/health', async (_req, res) => {
+  const db = await checkDatabaseConnection();
+  sendSuccess(res, {
+    message: 'MediCare API is running',
+    data: { status: 'ok', database: db.db, serverTime: db.now, uptimeSeconds: Math.round(process.uptime()) },
+  });
+});
+
+// Feature modules get mounted here as we build them:
+// router.use('/auth', authRoutes);
+// router.use('/doctors', doctorRoutes);
+// router.use('/appointments', appointmentRoutes);
+// router.use('/prescriptions', prescriptionRoutes);
+// router.use('/medicines', medicineRoutes);
+// router.use('/orders', orderRoutes);
+// router.use('/lab-tests', labRoutes);
+// router.use('/admin', adminRoutes);
+
+export default router;
