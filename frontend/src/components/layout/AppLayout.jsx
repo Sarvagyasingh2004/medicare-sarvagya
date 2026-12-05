@@ -1,8 +1,9 @@
 // The frame around every logged-in page:
 //   desktop (lg+): sidebar on the left
 //   phone/tablet : top bar + bottom navigation (like a mobile app)
-import { NavLink, Outlet, useNavigate } from 'react-router';
-import { LogOut } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { LogOut, Menu, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { NAV_ITEMS, ROLE_LABEL } from '../../config/roles';
@@ -13,6 +14,9 @@ export default function AppLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const items = NAV_ITEMS[user.role] ?? [];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  useEffect(() => setMenuOpen(false), [location.pathname]); // close the menu after navigating
 
   const handleLogout = async () => {
     await logout();
@@ -66,11 +70,39 @@ export default function AppLayout() {
         <Logo />
         <div className="flex items-center gap-2">
           <Badge tone="teal">{ROLE_LABEL[user.role]}</Badge>
-          <button onClick={handleLogout} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Log out">
-            <LogOut className="size-5" />
+          <button onClick={() => setMenuOpen((o) => !o)} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100" aria-label="Menu" aria-expanded={menuOpen}>
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </header>
+
+      {/* ---------- Mobile "More" menu: every page + logout ---------- */}
+      {menuOpen && (
+        <div className="no-print fixed inset-x-0 top-14 z-20 border-b border-slate-200 bg-white px-3 pb-3 shadow-lg lg:hidden">
+          <div className="flex items-center gap-3 border-b border-slate-100 px-2 py-3">
+            <Avatar name={user.name} size="sm" />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium text-slate-800">{user.name}</p>
+              <p className="truncate text-xs text-slate-500">{user.email}</p>
+            </div>
+          </div>
+          <nav className="mt-2 grid grid-cols-2 gap-1" aria-label="All pages">
+            {items.map(({ to, label, icon: Icon, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${isActive ? 'bg-brand-50 text-brand-800' : 'text-slate-600'}`}
+              >
+                <Icon className="size-4" aria-hidden /> {label}
+              </NavLink>
+            ))}
+          </nav>
+          <button onClick={handleLogout} className="mt-2 flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-rose-600 hover:bg-rose-50">
+            <LogOut className="size-4" /> Log out
+          </button>
+        </div>
+      )}
 
       {/* ---------- Page content ---------- */}
       <main className="lg:pl-64 print:pl-0">

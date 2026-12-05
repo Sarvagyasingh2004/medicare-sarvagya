@@ -52,7 +52,7 @@ export default function LoginPage() {
     setServerError('');
     try {
       const user = await login(email, password);
-      toast.success(`Welcome back, ${displayName(user.name, user.role)}!`);
+      toast.success(`Welcome back, ${displayName(user.name, user.role)}!`, { duration: 2500 });
       // Go back to the page they wanted, if it belongs to their role
       const home = ROLE_HOME[user.role];
       const from = location.state?.from;

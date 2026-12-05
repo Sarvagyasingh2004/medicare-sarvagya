@@ -1,5 +1,5 @@
 // Everything that depends on the user's role, in one place.
-import { LayoutDashboard, Stethoscope, CalendarDays, ListOrdered, ClipboardList } from 'lucide-react';
+import { LayoutDashboard, Stethoscope, CalendarDays, ListOrdered, ClipboardList, Pill, ShoppingBag } from 'lucide-react';
 
 // Where each role lands after login
 export const ROLE_HOME = {
@@ -23,6 +23,9 @@ export const NAV_ITEMS = {
     { to: '/patient', label: 'Dashboard', icon: LayoutDashboard, end: true, mobile: true },
     { to: '/patient/doctors', label: 'Find Doctors', icon: Stethoscope, mobile: true },
     { to: '/patient/appointments', label: 'Appointments', icon: CalendarDays, mobile: true },
+    { to: '/patient/prescriptions', label: 'Prescriptions', icon: ClipboardList, mobile: true },
+    { to: '/patient/pharmacy', label: 'Pharmacy', icon: Pill, mobile: true },
+    { to: '/patient/orders', label: 'My Orders', icon: ShoppingBag },
   ],
   DOCTOR: [
     { to: '/doctor', label: 'Dashboard', icon: LayoutDashboard, end: true, mobile: true },

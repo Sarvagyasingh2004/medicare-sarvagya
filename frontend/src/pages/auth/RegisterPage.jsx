@@ -41,7 +41,7 @@ export default function RegisterPage() {
     setServerError('');
     try {
       const user = await registerUser(form);
-      toast.success(`Welcome to MediCare, ${displayName(user.name)}!`);
+      toast.success(`Welcome to MediCare, ${displayName(user.name)}!`, { duration: 2500 });
       navigate('/patient', { replace: true });
     } catch (err) {
       // Show backend errors next to the right field (e.g. "Email is already registered")

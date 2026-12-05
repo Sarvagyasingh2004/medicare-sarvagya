@@ -17,6 +17,10 @@ import QueuePage from './pages/doctor/QueuePage';
 import PrescriptionFormPage from './pages/doctor/PrescriptionFormPage';
 import { DoctorAppointmentsPage, DoctorPrescriptionsPage } from './pages/doctor/DoctorListsPages';
 import PrescriptionDetailPage from './pages/shared/PrescriptionDetailPage';
+import OrderDetailPage from './pages/shared/OrderDetailPage';
+import PharmacyPage from './pages/patient/PharmacyPage';
+import CheckoutPage from './pages/patient/CheckoutPage';
+import { PatientOrdersPage, PatientPrescriptionsPage } from './pages/patient/PatientListsPages';
 
 export default function App() {
   return (
@@ -40,6 +44,12 @@ export default function App() {
             <Route path="/patient/book/:doctorId" element={<BookAppointmentPage />} />
             <Route path="/patient/appointments" element={<AppointmentsPage />} />
             <Route path="/patient/appointments/:id" element={<AppointmentDetailPage />} />
+            <Route path="/patient/prescriptions" element={<PatientPrescriptionsPage />} />
+            <Route path="/patient/prescriptions/:id" element={<PrescriptionDetailPage />} />
+            <Route path="/patient/pharmacy" element={<PharmacyPage />} />
+            <Route path="/patient/pharmacy/checkout" element={<CheckoutPage />} />
+            <Route path="/patient/orders" element={<PatientOrdersPage />} />
+            <Route path="/patient/orders/:id" element={<OrderDetailPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['DOCTOR']} />}>
             <Route path="/doctor" element={<DoctorDashboard />} />
