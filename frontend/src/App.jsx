@@ -21,6 +21,10 @@ import OrderDetailPage from './pages/shared/OrderDetailPage';
 import PharmacyPage from './pages/patient/PharmacyPage';
 import CheckoutPage from './pages/patient/CheckoutPage';
 import { PatientOrdersPage, PatientPrescriptionsPage } from './pages/patient/PatientListsPages';
+import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
+import MedicinesPage from './pages/pharmacist/MedicinesPage';
+import AlertsPage from './pages/pharmacist/AlertsPage';
+import { PharmacistOrdersPage, PharmacistPrescriptionsPage } from './pages/pharmacist/PharmacistListsPages';
 
 export default function App() {
   return (
@@ -61,7 +65,13 @@ export default function App() {
             <Route path="/doctor/prescriptions/:id/edit" element={<PrescriptionFormPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['PHARMACIST']} />}>
-            <Route path="/pharmacy" element={<RoleDashboard />} />
+            <Route path="/pharmacy" element={<PharmacistDashboard />} />
+            <Route path="/pharmacy/medicines" element={<MedicinesPage />} />
+            <Route path="/pharmacy/alerts" element={<AlertsPage />} />
+            <Route path="/pharmacy/orders" element={<PharmacistOrdersPage />} />
+            <Route path="/pharmacy/orders/:id" element={<OrderDetailPage />} />
+            <Route path="/pharmacy/prescriptions" element={<PharmacistPrescriptionsPage />} />
+            <Route path="/pharmacy/prescriptions/:id" element={<PrescriptionDetailPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['ADMIN']} />}>
             <Route path="/admin" element={<RoleDashboard />} />

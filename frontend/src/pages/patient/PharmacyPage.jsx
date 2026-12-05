@@ -9,16 +9,11 @@ import useFetch from '../../hooks/useFetch';
 import { useCart } from '../../context/CartContext';
 import { formatCurrency } from '../../utils/format';
 import QuantityStepper from '../../components/ui/QuantityStepper';
+import StockBadge from '../../components/medicines/StockBadge';
 import {
-  Badge, Button, Card, EmptyState, ErrorState, PageHeader, Pagination, SearchInput, Skeleton,
+  Button, Card, EmptyState, ErrorState, PageHeader, Pagination, SearchInput, Skeleton,
 } from '../../components/ui';
 
-function StockBadge({ m }) {
-  if (m.isExpired) return <Badge tone="red">Expired</Badge>;
-  if (m.isOutOfStock) return <Badge tone="red">Out of stock</Badge>;
-  if (m.isLowStock) return <Badge tone="amber">Only {m.stock} left</Badge>;
-  return <Badge tone="green">In stock</Badge>;
-}
 
 function MedicineCard({ m }) {
   const { items, add } = useCart();
