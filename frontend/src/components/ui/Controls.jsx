@@ -46,10 +46,11 @@ export function Tabs({ tabs, value, onChange }) {
       {tabs.map((t) => (
         <button
           key={t.value}
+          type="button"
           role="tab"
           aria-selected={value === t.value}
           onClick={() => onChange(t.value)}
-          className={`rounded-md px-4 py-1.5 text-sm font-medium transition ${
+          className={`whitespace-nowrap rounded-md px-4 py-1.5 text-sm font-medium transition ${
             value === t.value ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`}
         >

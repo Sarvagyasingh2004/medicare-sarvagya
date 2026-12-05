@@ -1,5 +1,5 @@
 // Everything that depends on the user's role, in one place.
-import { LayoutDashboard, Stethoscope, CalendarDays, ListOrdered, ClipboardList, Pill, ShoppingBag, AlertTriangle } from 'lucide-react';
+import { LayoutDashboard, Stethoscope, CalendarDays, ListOrdered, ClipboardList, Pill, ShoppingBag, AlertTriangle, FlaskConical } from 'lucide-react';
 
 // Where each role lands after login
 export const ROLE_HOME = {
@@ -26,12 +26,14 @@ export const NAV_ITEMS = {
     { to: '/patient/prescriptions', label: 'Prescriptions', icon: ClipboardList, mobile: true },
     { to: '/patient/pharmacy', label: 'Pharmacy', icon: Pill, mobile: true },
     { to: '/patient/orders', label: 'My Orders', icon: ShoppingBag },
+    { to: '/patient/lab', label: 'Lab Tests', icon: FlaskConical },
   ],
   DOCTOR: [
     { to: '/doctor', label: 'Dashboard', icon: LayoutDashboard, end: true, mobile: true },
     { to: '/doctor/queue', label: "Today's Queue", icon: ListOrdered, mobile: true },
     { to: '/doctor/appointments', label: 'Appointments', icon: CalendarDays, mobile: true },
     { to: '/doctor/prescriptions', label: 'Prescriptions', icon: ClipboardList, mobile: true },
+    { to: '/doctor/lab', label: 'Lab Tests', icon: FlaskConical, mobile: true },
   ],
   PHARMACIST: [
     { to: '/pharmacy', label: 'Dashboard', icon: LayoutDashboard, end: true, mobile: true },
@@ -42,6 +44,7 @@ export const NAV_ITEMS = {
   ],
   ADMIN: [
     { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, mobile: true },
+    { to: '/admin/lab', label: 'Lab', icon: FlaskConical, mobile: true },
   ],
 };
 
