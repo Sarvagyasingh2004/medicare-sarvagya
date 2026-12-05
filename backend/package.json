@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "db:schema": "psql \"$DATABASE_URL\" -f ../database/schema.sql"
+    "db:reset": "node scripts/db-reset.js",
+    "db:dump": "node scripts/db-dump.js"
   },
   "engines": {
     "node": ">=20"
@@ -28,5 +29,11 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "src"
+    ],
+    "ext": "js,json"
   }
 }
