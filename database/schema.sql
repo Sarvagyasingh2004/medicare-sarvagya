@@ -192,6 +192,9 @@ CREATE TABLE medicines (
     CONSTRAINT chk_medicines_stock CHECK (stock >= 0)   -- R4: stock can NEVER go negative
 );
 CREATE INDEX idx_medicines_name_lower ON medicines (LOWER(name));   -- case-insensitive search (R10)
+-- No two ACTIVE medicines with the same name (case-insensitive). Deleted ones
+-- don't count, so a deleted "Paracetamol" can be re-added as a new medicine.
+CREATE UNIQUE INDEX uq_medicines_active_name ON medicines (LOWER(name)) WHERE is_active;
 CREATE INDEX idx_medicines_stock      ON medicines (stock);         -- low-stock (< 10) alert
 
 -- =====================================================================

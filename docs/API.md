@@ -140,9 +140,11 @@ Authorization: Bearer <patient token>
 | GET | `/alerts` | Pharmacist, Admin | Low-stock (< 10), out-of-stock, expired and expiring-in-30-days lists + counts. |
 | GET | `/:id` | Any | One medicine (deleted ones: staff only). |
 | POST | `/` | Pharmacist, Admin | Create: `name, category, description?, price ≥ 0, stock ≥ 0, expiryDate` (not in the past). Duplicate name → `409`. |
-| PATCH | `/:id` | Pharmacist, Admin | Update any field; `isActive: true` restores a deleted medicine. |
+| PATCH | `/:id` | Pharmacist, Admin | Update any field; `isActive: true` restores a deleted medicine. Renaming or restoring onto a name another active medicine already uses → `409`. |
 | POST | `/:id/restock` | Pharmacist, Admin | Body `{ quantity }`. Atomic `stock = stock + quantity`. |
 | DELETE | `/:id` | Pharmacist, Admin | **Soft delete** (`is_active = false`): old prescriptions and orders keep pointing to it. |
+
+Active medicine names are unique (case-insensitive). This is checked in the service and enforced by the partial unique index `uq_medicines_active_name ... WHERE is_active`, so a deleted name can be reused.
 
 Every medicine carries computed flags: `isLowStock`, `isOutOfStock`, `isExpired`, `isExpiringSoon`, `canOrder`.
 

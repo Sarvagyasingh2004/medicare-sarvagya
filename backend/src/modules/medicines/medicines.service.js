@@ -167,8 +167,11 @@ const COLUMNS = {
 };
 
 export async function updateMedicine(id, data, user) {
-  await getMedicine(id, user); // 404 if missing
-  if (data.name) await assertNameFree(data.name, id);
+  const current = await getMedicine(id, user); // 404 if missing
+  // Renaming, or restoring a deleted one: the name must not clash with an
+  // active medicine (someone may have re-added it while it was deleted).
+  const willBeActive = data.isActive ?? current.isActive;
+  if (willBeActive && (data.name || !current.isActive)) await assertNameFree(data.name ?? current.name, id);
 
   const { setClause, values } = buildUpdate(data, COLUMNS);
   await query(`UPDATE medicines SET ${setClause} WHERE id = $${values.length + 1}`, [...values, id]);

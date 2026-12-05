@@ -19,6 +19,7 @@ const CONSTRAINT_MESSAGES = {
   uq_prescription_items_medicine: [409, 'This medicine is already in the prescription'],
   uq_order_items_medicine: [409, 'This medicine is listed twice in the order'],
   chk_medicines_stock: [400, 'Insufficient stock'],
+  uq_medicines_active_name: [409, 'A medicine with this name already exists'],
   chk_users_phone_format: [400, 'Phone number must be exactly 10 digits'],
   chk_users_email_format: [400, 'Invalid email format'],
   chk_reviews_rating: [400, 'Rating must be between 1 and 5'],

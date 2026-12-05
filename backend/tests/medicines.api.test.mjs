@@ -34,5 +34,10 @@ r = await call('GET', '/medicines?search=dolo&includeInactive=true', PH); assert
 r = await call('GET', '/medicines?search=dolo&includeInactive=true', P); assert('includeInactive ignored for patient', r.meta.total === 0);
 check('delete again', await call('DELETE', `/medicines/${id}`, PH), 404);
 check('restore via isActive=true', await call('PATCH', `/medicines/${id}`, PH, { isActive: true }), 200);
+// Name clash on restore: delete it, re-add the same name, then try to restore the old one
+check('delete again for restore test', await call('DELETE', `/medicines/${id}`, PH), 200);
+r = check('same name can be re-added after delete', await call('POST', '/medicines', PH, { name: 'DOLO 650', category: 'Tablet', price: 3, stock: 5, expiryDate: ist(200) }), 201);
+check('restoring the old one now clashes', await call('PATCH', `/medicines/${id}`, PH, { isActive: true }), 409, 'already exists');
+check('renaming onto an existing name', await call('PATCH', `/medicines/${r.data.id}`, PH, { name: 'Paracetamol 500mg' }), 409, 'already exists');
 check('medicine 9999', await call('GET', '/medicines/9999', P), 404);
 done();
