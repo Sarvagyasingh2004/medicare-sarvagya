@@ -20,6 +20,9 @@ export const pool = new Pool({
   connectionString: env.DATABASE_URL,
   max: 10, // at most 10 connections at the same time
   idleTimeoutMillis: 30_000,
+  // Every connection uses the hospital's timezone, so CURRENT_DATE and
+  // LOCALTIMESTAMP in SQL mean "today / now in India" (see APP_TIMEZONE).
+  options: `-c TimeZone=${env.APP_TIMEZONE}`,
 });
 
 pool.on('error', (err) => {
@@ -58,6 +61,16 @@ export async function withTransaction(callback) {
   } finally {
     client.release(); // give the connection back to the pool
   }
+}
+
+/**
+ * Today's date in the hospital timezone, as 'YYYY-MM-DD'.
+ * Asked from the DB (not JS `new Date()`) so it always matches CURRENT_DATE
+ * used inside SQL queries.
+ */
+export async function getToday(client = pool) {
+  const { rows } = await client.query('SELECT CURRENT_DATE AS today');
+  return rows[0].today;
 }
 
 export async function checkDatabaseConnection() {

@@ -28,7 +28,7 @@
 BEGIN;
 
 -- Start from empty tables and reset all id counters to 1
-TRUNCATE reviews, lab_bookings, lab_tests, order_items, orders,
+TRUNCATE symptom_mappings, reviews, lab_bookings, lab_tests, order_items, orders,
          prescription_items, prescriptions, medicines, appointments,
          patients, doctors, users
 RESTART IDENTITY CASCADE;
@@ -332,6 +332,32 @@ SELECT a.id, a.doctor_id, a.patient_id,
 -- Doctor rating = average of their reviews
 UPDATE doctors d
    SET rating = COALESCE((SELECT ROUND(AVG(r.rating), 1) FROM reviews r WHERE r.doctor_id = d.id), 0);
+
+-- ---------------------------------------------------------------------
+-- 10. SYMPTOM -> SPECIALIZATION mappings (for "search by symptom")
+-- ---------------------------------------------------------------------
+INSERT INTO symptom_mappings (keyword, specialization)
+SELECT k, 'General Physician' FROM unnest(ARRAY['fever','cold','cough','flu','body ache','fatigue','weakness',
+       'diabetes','sugar','infection','vomiting','diarrhea','acidity','stomach pain','typhoid','dengue','viral']) AS k
+UNION ALL
+SELECT k, 'Cardiologist' FROM unnest(ARRAY['chest pain','heart','palpitations','blood pressure','bp',
+       'hypertension','cholesterol','breathlessness','ecg']) AS k
+UNION ALL
+SELECT k, 'Dermatologist' FROM unnest(ARRAY['skin','rash','acne','pimples','itching','hair fall','eczema',
+       'allergy','dandruff','pigmentation']) AS k
+UNION ALL
+SELECT k, 'Pediatrician' FROM unnest(ARRAY['child','baby','infant','kid','vaccination','newborn']) AS k
+UNION ALL
+SELECT k, 'Orthopedic' FROM unnest(ARRAY['bone','joint pain','knee pain','back pain','fracture',
+       'shoulder pain','sprain','arthritis','neck pain']) AS k
+UNION ALL
+SELECT k, 'Neurologist' FROM unnest(ARRAY['migraine','headache','seizure','numbness','dizziness',
+       'memory loss','stroke','nerve pain']) AS k
+UNION ALL
+SELECT k, 'Gynecologist' FROM unnest(ARRAY['pregnancy','periods','pcos','menstrual','women health']) AS k
+UNION ALL
+SELECT k, 'ENT Specialist' FROM unnest(ARRAY['ear pain','throat','sore throat','sinus','nose','hearing',
+       'tonsils','blocked ear']) AS k;
 
 -- ---------------------------------------------------------------------
 -- Move the id counters past the ids we inserted by hand, so the next

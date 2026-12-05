@@ -18,7 +18,10 @@ if (env.isProduction) {
 const databaseDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../database');
 
 async function run() {
-  const client = new pg.Client({ connectionString: env.DATABASE_URL });
+  const client = new pg.Client({
+    connectionString: env.DATABASE_URL,
+    options: `-c TimeZone=${env.APP_TIMEZONE}`, // seed dates relative to India's "today"
+  });
   await client.connect();
   client.on('notice', () => {}); // hide "table does not exist, skipping" notices
 

@@ -12,6 +12,12 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('1d'),
   CLIENT_URL: z.string().default('http://localhost:5173'),
   BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(8).max(14).default(10),
+  // Hospital's local timezone. Decides what "today" and "past slot" mean,
+  // no matter which timezone the server or the database runs in.
+  APP_TIMEZONE: z
+    .string()
+    .regex(/^(UTC|[A-Za-z_]+\/[A-Za-z_]+)$/, 'APP_TIMEZONE must look like Asia/Kolkata')
+    .default('Asia/Kolkata'),
 });
 
 const parsed = envSchema.safeParse(process.env);

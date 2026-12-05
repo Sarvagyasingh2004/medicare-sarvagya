@@ -16,12 +16,13 @@
 -- =====================================================================
 
 -- Start clean (safe to re-run during development)
-DROP TABLE IF EXISTS reviews, lab_bookings, lab_tests, order_items, orders,
+DROP TABLE IF EXISTS symptom_mappings, reviews, lab_bookings, lab_tests, order_items, orders,
     prescription_items, prescriptions, medicines, appointments,
     patients, doctors, users CASCADE;
 DROP TYPE IF EXISTS user_role, gender_type, appointment_status,
     order_status, lab_booking_status CASCADE;
 DROP FUNCTION IF EXISTS set_updated_at CASCADE;
+DROP FUNCTION IF EXISTS doctor_day_slots CASCADE;
 
 -- ---------------------------------------------------------------------
 -- ENUM types (a column that may only hold one of a fixed list of values)
@@ -295,6 +296,58 @@ CREATE TABLE reviews (
     -- "only after a COMPLETED visit" is checked in the backend service
 );
 CREATE INDEX idx_reviews_doctor ON reviews (doctor_id);
+
+-- =====================================================================
+-- 11. symptom_mappings - lets patients search by symptom
+--     e.g. "fever" -> General Physician, "chest pain" -> Cardiologist
+--     Kept in the DB (not hard-coded) so the admin can extend it.
+-- =====================================================================
+CREATE TABLE symptom_mappings (
+    id              BIGSERIAL    PRIMARY KEY,
+    keyword         VARCHAR(60)  NOT NULL,
+    specialization  VARCHAR(80)  NOT NULL,
+    CONSTRAINT uq_symptom_mappings UNIQUE (keyword, specialization)
+);
+
+-- =====================================================================
+-- doctor_day_slots(doctor, date) - THE single source of truth for slots.
+--
+-- Returns every slot of one doctor on one day, built from the doctor's
+-- timings, with two flags:
+--   is_booked : a non-cancelled appointment already holds it
+--   is_past   : the date/time has already gone by
+-- Returns NO rows if the date is the doctor's weekly off.
+--
+-- Used by: slot picker API, "next available slot" on doctor cards,
+-- availability filter, and booking/reschedule validation (rule R2).
+--
+--   SELECT * FROM doctor_day_slots(1, CURRENT_DATE);
+--    slot_time | is_booked | is_past
+--   -----------+-----------+---------
+--    10:00:00  | t         | t
+--    10:30:00  | f         | f   ...
+-- =====================================================================
+CREATE FUNCTION doctor_day_slots(p_doctor_id BIGINT, p_date DATE)
+RETURNS TABLE (slot_time TIME, is_booked BOOLEAN, is_past BOOLEAN) AS $$
+    SELECT s.ts::TIME AS slot_time,
+           EXISTS (
+               SELECT 1 FROM appointments a
+                WHERE a.doctor_id = d.id
+                  AND a.appointment_date = p_date
+                  AND a.slot_time = s.ts::TIME
+                  AND a.status <> 'CANCELLED'
+           ) AS is_booked,
+           (p_date + s.ts::TIME) <= LOCALTIMESTAMP AS is_past
+      FROM doctors d
+     CROSS JOIN LATERAL generate_series(
+               p_date + d.start_time,
+               p_date + d.end_time - make_interval(mins => d.slot_duration_minutes),
+               make_interval(mins => d.slot_duration_minutes)
+           ) AS s(ts)
+     WHERE d.id = p_doctor_id
+       AND (d.weekly_off IS NULL OR EXTRACT(DOW FROM p_date)::INT <> d.weekly_off)
+     ORDER BY 1;
+$$ LANGUAGE sql STABLE;
 
 -- ---------------------------------------------------------------------
 -- updated_at triggers
