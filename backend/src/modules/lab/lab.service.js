@@ -220,6 +220,12 @@ export async function updateBookingStatus(id, user, { status }) {
   if (status === 'REPORT_READY') {
     throw AppError.badRequest('Upload the report file to mark the test as Report Ready');
   }
+  // The patient comes to the lab on the booking date - a sample can't be
+  // collected before that day (compared in the DB, in the hospital time zone).
+  const { rows } = await query('SELECT $1::DATE > CURRENT_DATE AS future', [b.booking_date]);
+  if (rows[0].future) {
+    throw AppError.badRequest(`This test is booked for ${b.booking_date}. The sample can be collected on or after that day.`);
+  }
   await query('UPDATE lab_bookings SET status = $1 WHERE id = $2', [status, id]);
   return getBooking(id, user);
 }

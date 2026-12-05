@@ -48,23 +48,25 @@ r = check('admin filters REPORT_READY', await call('GET', '/lab-bookings?status=
 
 console.log('--- STATUS FLOW + REPORT UPLOAD (admin = lab staff)');
 const before = filesInReports();
-check('upload to a BOOKED test (#2, sample not collected)', await upload(2, A, '%PDF-1.4 test', 'application/pdf', 'r.pdf'), 400, 'sample as collected');
+const BID = b.data.id; // Priya's CBC booked for today
+check('sample for a FUTURE booking (#2, in 3 days)', await call('PATCH', '/lab-bookings/2/status', A, { status: 'SAMPLE_COLLECTED' }), 400, 'on or after');
+check(`upload to a BOOKED test (#${BID}, sample not collected)`, await upload(BID, A, '%PDF-1.4 test', 'application/pdf', 'r.pdf'), 400, 'sample as collected');
 assert('rejected file was deleted from disk', filesInReports() === before);
-check('admin: #2 BOOKED -> SAMPLE_COLLECTED', await call('PATCH', '/lab-bookings/2/status', A, { status: 'SAMPLE_COLLECTED' }), 200);
-check('move backwards / same status', await call('PATCH', '/lab-bookings/2/status', A, { status: 'SAMPLE_COLLECTED' }), 400, 'forward');
-check('REPORT_READY without a file', await call('PATCH', '/lab-bookings/2/status', A, { status: 'REPORT_READY' }), 400, 'Upload the report');
-check('patient changes status', await call('PATCH', '/lab-bookings/2/status', P, { status: 'SAMPLE_COLLECTED' }), 403);
-check('upload a .txt file', await upload(2, A, 'hello', 'text/plain', 'r.txt'), 400, 'PDF, PNG or JPG');
-check('upload 6 MB file', await upload(2, A, new Uint8Array(6 * 1024 * 1024), 'application/pdf', 'big.pdf'), 400, 'too large');
-check('upload with no file', await upload(2, A, null), 400, 'Attach the report');
-check('patient uploads', await upload(2, P, '%PDF-1.4', 'application/pdf', 'r.pdf'), 403);
+check(`admin: #${BID} BOOKED -> SAMPLE_COLLECTED (due today)`, await call('PATCH', `/lab-bookings/${BID}/status`, A, { status: 'SAMPLE_COLLECTED' }), 200);
+check('move backwards / same status', await call('PATCH', `/lab-bookings/${BID}/status`, A, { status: 'SAMPLE_COLLECTED' }), 400, 'forward');
+check('REPORT_READY without a file', await call('PATCH', `/lab-bookings/${BID}/status`, A, { status: 'REPORT_READY' }), 400, 'Upload the report');
+check('patient changes status', await call('PATCH', `/lab-bookings/${BID}/status`, P, { status: 'SAMPLE_COLLECTED' }), 403);
+check('upload a .txt file', await upload(BID, A, 'hello', 'text/plain', 'r.txt'), 400, 'PDF, PNG or JPG');
+check('upload 6 MB file', await upload(BID, A, new Uint8Array(6 * 1024 * 1024), 'application/pdf', 'big.pdf'), 400, 'too large');
+check('upload with no file', await upload(BID, A, null), 400, 'Attach the report');
+check('patient uploads', await upload(BID, P, '%PDF-1.4', 'application/pdf', 'r.pdf'), 403);
 assert('no stray files after failed uploads', filesInReports() === before, `(${filesInReports()} files)`);
-const up = check('admin uploads HbA1c report PDF for #2', await upload(2, A, fs.readFileSync(new URL('sample-lab-report.pdf', REPORTS)), 'application/pdf', '../../etc/evil.pdf'), 200, 'REPORT_READY');
-const newFile = fs.readdirSync(REPORTS).find((f) => f.startsWith('lab-2-'));
+const up = check(`admin uploads CBC report PDF for #${BID}`, await upload(BID, A, fs.readFileSync(new URL('sample-lab-report.pdf', REPORTS)), 'application/pdf', '../../etc/evil.pdf'), 200, 'REPORT_READY');
+const newFile = fs.readdirSync(REPORTS).find((f) => f.startsWith(`lab-${BID}-`));
 assert('saved with a generated safe name (not "../../etc/evil.pdf")', Boolean(newFile), `-> ${newFile}`);
 
 console.log('--- DOWNLOAD (protected)');
-let d = await download(2, P); assert('Priya downloads her new report', d.status === 200 && d.contentType.includes('pdf') && d.bytes > 1000, `(${d.status} ${d.contentType} ${d.bytes} bytes, ${d.disposition})`);
+let d = await download(BID, P); assert('Priya downloads her new report', d.status === 200 && d.contentType.includes('pdf') && d.bytes > 1000, `(${d.status} ${d.contentType} ${d.bytes} bytes, ${d.disposition})`);
 d = await download(1, P); assert('Priya downloads seeded report #1', d.status === 200, `(${d.status})`);
 d = await download(1, DR); assert('ordering doctor (Dr Rao) can download #1', d.status === 200);
 d = await download(1, DK); assert('another doctor cannot', d.status === 403, `(${d.status} ${d.message})`);

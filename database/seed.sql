@@ -297,7 +297,8 @@ INSERT INTO lab_bookings (patient_id, lab_test_id, ordered_by_doctor_id, prescri
 (4, 3, 5,    6,    CURRENT_DATE - 5, 500, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '6 days',  NOW() - INTERVAL '4 days'),
 (5, 5, NULL, NULL, CURRENT_DATE + 1, 550, 'BOOKED',           NULL,                                     NOW() - INTERVAL '3 hours', NOW() - INTERVAL '3 hours'),
 (3, 1, 3,    4,    CURRENT_DATE - 3, 350, 'REPORT_READY',     '/uploads/reports/sample-lab-report.pdf', NOW() - INTERVAL '4 days',  NOW() - INTERVAL '2 days'),
-(6, 6, NULL, NULL, CURRENT_DATE - 2, 1200,'SAMPLE_COLLECTED', NULL,                                     NOW() - INTERVAL '3 days',  NOW() - INTERVAL '2 days');
+(6, 6, NULL, NULL, CURRENT_DATE - 2, 1200,'SAMPLE_COLLECTED', NULL,                                     NOW() - INTERVAL '3 days',  NOW() - INTERVAL '2 days'),
+(2, 4, NULL, NULL, CURRENT_DATE,     650, 'BOOKED',           NULL,                                     NOW() - INTERVAL '5 hours', NOW() - INTERVAL '5 hours');   -- due today: lab desk can collect it
 
 -- ---------------------------------------------------------------------
 -- 9. REVIEWS  (only for COMPLETED visits; one per visit)

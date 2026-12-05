@@ -29,6 +29,8 @@ app.use(
     },
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
+    // Let the frontend read the report's file name when it downloads it
+    exposedHeaders: ['Content-Disposition'],
   })
 );
 

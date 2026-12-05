@@ -205,9 +205,9 @@ The runner resets the database before each suite and once more at the end, so yo
 | POST | `/lab-bookings` | Patient, Doctor, Admin | Patient: `{ labTestId, bookingDate }` (today … +30 days). Doctor: `{ labTestId, patientId, prescriptionId? }`, only for patients they have seen. Same test on the same day while still in progress → `409`. |
 | GET | `/lab-bookings` | Patient (own), Doctor (ordered by them), Admin | `status`, `search` (test or patient name), `patientId`. |
 | GET | `/lab-bookings/:id` | Same | One booking. |
-| PATCH | `/lab-bookings/:id/status` | Admin (lab staff) | `{ status: "SAMPLE_COLLECTED" }`. Status only moves forward. |
+| PATCH | `/lab-bookings/:id/status` | Admin (lab staff) | `{ status: "SAMPLE_COLLECTED" }`. Status only moves forward, and the sample can't be collected before the booking date (`400`). |
 | POST | `/lab-bookings/:id/report` | Admin | `multipart/form-data`, field **`report`**: PDF/PNG/JPG, max 5 MB → status `REPORT_READY`. |
-| GET | `/lab-bookings/:id/report` | Owner patient, ordering doctor, Admin | Downloads the file (`Content-Disposition: attachment`). |
+| GET | `/lab-bookings/:id/report` | Owner patient, ordering doctor, Admin | Downloads the file (`Content-Disposition: attachment`; the header is exposed via CORS so the frontend can read the file name). |
 
 **Status flow:** `BOOKED → SAMPLE_COLLECTED → REPORT_READY` (the last step only by uploading a report; the DB `CHECK` also requires `report_url` for `REPORT_READY`).
 
