@@ -47,6 +47,7 @@ function toAppointment(r) {
     // Hints for the UI - the backend still re-checks every rule on each action
     canCancel: isActive,
     canReschedule: isActive,
+    canReview: r.status === 'COMPLETED' && !r.has_review,
   };
 }
 
