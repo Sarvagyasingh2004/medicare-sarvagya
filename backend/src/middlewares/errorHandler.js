@@ -21,6 +21,8 @@ const CONSTRAINT_MESSAGES = {
   chk_users_phone_format: [400, 'Phone number must be exactly 10 digits'],
   chk_users_email_format: [400, 'Invalid email format'],
   chk_reviews_rating: [400, 'Rating must be between 1 and 5'],
+  chk_doctors_timings: [400, 'Start time must be before end time'],
+  chk_patients_dob: [400, 'Date of birth cannot be in the future'],
   fk_prescriptions_appointment: [403, 'This appointment does not belong to you'],
 };
 

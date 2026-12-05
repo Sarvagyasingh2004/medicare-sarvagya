@@ -2,6 +2,7 @@
 import { Router } from 'express';
 import { checkDatabaseConnection } from '../config/db.js';
 import { sendSuccess } from '../utils/response.js';
+import authRoutes from '../modules/auth/auth.routes.js';
 
 const router = Router();
 
@@ -14,8 +15,9 @@ router.get('/health', async (_req, res) => {
   });
 });
 
-// Feature modules get mounted here as we build them:
-// router.use('/auth', authRoutes);
+// Feature modules
+router.use('/auth', authRoutes);
+// Coming next:
 // router.use('/doctors', doctorRoutes);
 // router.use('/appointments', appointmentRoutes);
 // router.use('/prescriptions', prescriptionRoutes);
