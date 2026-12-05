@@ -6,6 +6,12 @@ import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
 import RoleDashboard from './pages/dashboard/RoleDashboard';
+import PatientDashboard from './pages/patient/PatientDashboard';
+import DoctorsPage from './pages/patient/DoctorsPage';
+import DoctorProfilePage from './pages/patient/DoctorProfilePage';
+import BookAppointmentPage from './pages/patient/BookAppointmentPage';
+import AppointmentsPage from './pages/patient/AppointmentsPage';
+import AppointmentDetailPage from './pages/patient/AppointmentDetailPage';
 
 export default function App() {
   return (
@@ -23,7 +29,12 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
           <Route element={<ProtectedRoute roles={['PATIENT']} />}>
-            <Route path="/patient" element={<RoleDashboard />} />
+            <Route path="/patient" element={<PatientDashboard />} />
+            <Route path="/patient/doctors" element={<DoctorsPage />} />
+            <Route path="/patient/doctors/:id" element={<DoctorProfilePage />} />
+            <Route path="/patient/book/:doctorId" element={<BookAppointmentPage />} />
+            <Route path="/patient/appointments" element={<AppointmentsPage />} />
+            <Route path="/patient/appointments/:id" element={<AppointmentDetailPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['DOCTOR']} />}>
             <Route path="/doctor" element={<RoleDashboard />} />
