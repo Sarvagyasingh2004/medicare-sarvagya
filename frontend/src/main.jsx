@@ -13,6 +13,7 @@ createRoot(document.getElementById('root')).render(
         <App />
         <Toaster
           position="top-center"
+          containerClassName="no-print"
           toastOptions={{
             duration: 3500,
             style: { fontSize: '14px', borderRadius: '10px' },

@@ -73,7 +73,7 @@ export default function AppLayout() {
       </header>
 
       {/* ---------- Page content ---------- */}
-      <main className="lg:pl-64">
+      <main className="lg:pl-64 print:pl-0">
         <div className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-10">
           <Outlet />
         </div>
