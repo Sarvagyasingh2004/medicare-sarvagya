@@ -16,3 +16,9 @@ export function buildUpdate(data, columnMap, startIndex = 1) {
   }
   return { setClause: sets.join(', '), values };
 }
+
+// For ILIKE searches: treat % and _ typed by the user as normal characters,
+// not as wildcards. "50%" should search for "50%", not "50 followed by anything".
+export function escapeLike(text) {
+  return String(text).replace(/[\\%_]/g, (ch) => `\\${ch}`);
+}

@@ -30,6 +30,11 @@ erDiagram
     doctors ||--o{ reviews : receives
     patients ||--o{ reviews : writes
 
+    symptom_mappings {
+        bigint id PK
+        varchar keyword "e.g. fever, chest pain"
+        varchar specialization "e.g. General Physician"
+    }
     users {
         bigint id PK
         varchar name
@@ -152,6 +157,12 @@ erDiagram
 | 1 appointment = max 1 Rx | `UNIQUE (appointment_id)` on prescriptions |
 | R7 Unique email, valid phone | Unique index on `LOWER(email)`, `CHECK (phone ~ '^[0-9]{10}$')` |
 | Rating 1–5, quantity ≥ 1, prices ≥ 0 | `CHECK` constraints |
+
+## Database function: `doctor_day_slots(doctor_id, date)`
+
+Builds every slot of one doctor on one day from the doctor's timings and flags each slot as `is_booked` (a non-cancelled appointment holds it) and `is_past`. It returns no rows on the doctor's weekly off. One function is used by the slot picker, the "next available slot" on doctor cards, the availability filter, and booking/reschedule validation, so the slot rules exist in exactly one place.
+
+`symptom_mappings` is a standalone lookup table (no FK). It maps symptom keywords to a specialization so patients can search "fever" and find General Physicians.
 
 ## Differences from the simplified ER diagram in the task PDF (and why)
 

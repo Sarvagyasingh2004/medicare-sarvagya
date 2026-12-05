@@ -32,15 +32,15 @@ export const nameField = z
 
 // 'YYYY-MM-DD' that is a real calendar date
 export const dateField = z
-  .string()
+  .string({ error: 'Date is required' })
   .regex(/^\d{4}-\d{2}-\d{2}$/, 'Date must be in YYYY-MM-DD format')
   .refine((v) => !Number.isNaN(new Date(`${v}T00:00:00Z`).getTime()), 'Invalid date');
 
 // 'HH:MM' 24-hour time
 export const timeField = z
-  .string()
+  .string({ error: 'Time is required' })
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Time must be in HH:MM (24-hour) format');
 
 export const idParam = z.object({
-  id: z.coerce.number().int().positive('Invalid id'),
+  id: z.coerce.number({ error: 'Id must be a number' }).int('Id must be a whole number').positive('Invalid id'),
 });

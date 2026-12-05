@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { checkDatabaseConnection } from '../config/db.js';
 import { sendSuccess } from '../utils/response.js';
 import authRoutes from '../modules/auth/auth.routes.js';
+import doctorRoutes from '../modules/doctors/doctors.routes.js';
 
 const router = Router();
 
@@ -17,8 +18,8 @@ router.get('/health', async (_req, res) => {
 
 // Feature modules
 router.use('/auth', authRoutes);
+router.use('/doctors', doctorRoutes);
 // Coming next:
-// router.use('/doctors', doctorRoutes);
 // router.use('/appointments', appointmentRoutes);
 // router.use('/prescriptions', prescriptionRoutes);
 // router.use('/medicines', medicineRoutes);
