@@ -1,0 +1,43 @@
+// All the app's pages and who can open them.
+import { Route, Routes } from 'react-router';
+import { ProtectedRoute, PublicOnlyRoute, RoleRedirect } from './routes/guards';
+import AppLayout from './components/layout/AppLayout';
+import LoginPage from './pages/auth/LoginPage';
+import RegisterPage from './pages/auth/RegisterPage';
+import NotFoundPage from './pages/NotFoundPage';
+import RoleDashboard from './pages/dashboard/RoleDashboard';
+
+export default function App() {
+  return (
+    <Routes>
+      {/* Public: only when logged out */}
+      <Route element={<PublicOnlyRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
+
+      {/* "/" sends you to your role's dashboard */}
+      <Route path="/" element={<RoleRedirect />} />
+
+      {/* Logged in: everything inside the app layout */}
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route element={<ProtectedRoute roles={['PATIENT']} />}>
+            <Route path="/patient" element={<RoleDashboard />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['DOCTOR']} />}>
+            <Route path="/doctor" element={<RoleDashboard />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['PHARMACIST']} />}>
+            <Route path="/pharmacy" element={<RoleDashboard />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['ADMIN']} />}>
+            <Route path="/admin" element={<RoleDashboard />} />
+          </Route>
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}
