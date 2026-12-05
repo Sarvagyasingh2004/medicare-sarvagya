@@ -18,6 +18,7 @@ const BASE_SELECT = `
   SELECT a.id, a.appointment_date, TO_CHAR(a.slot_time, 'HH24:MI') AS slot_time,
          a.reason, a.status, a.consultation_fee, a.created_at, a.updated_at,
          a.patient_id, pu.name AS patient_name, pu.phone AS patient_phone,
+         p.gender, p.blood_group, p.allergies, DATE_PART('year', AGE(p.date_of_birth))::INT AS age,
          a.doctor_id, du.name AS doctor_name, d.specialization,
          rx.id AS prescription_id,
          (rv.id IS NOT NULL) AS has_review,
@@ -40,7 +41,11 @@ function toAppointment(r) {
     status: r.status,
     consultationFee: r.consultation_fee,
     createdAt: r.created_at,
-    patient: { id: r.patient_id, name: r.patient_name, phone: r.patient_phone },
+    // age / gender / blood group / allergies: the doctor checks these before prescribing
+    patient: {
+      id: r.patient_id, name: r.patient_name, phone: r.patient_phone,
+      age: r.age, gender: r.gender, bloodGroup: r.blood_group, allergies: r.allergies,
+    },
     doctor: { id: r.doctor_id, name: r.doctor_name, specialization: r.specialization },
     prescriptionId: r.prescription_id,
     hasReview: r.has_review,
