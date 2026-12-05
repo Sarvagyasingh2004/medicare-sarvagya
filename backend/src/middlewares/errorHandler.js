@@ -14,6 +14,7 @@ const CONSTRAINT_MESSAGES = {
   uq_appointments_patient_slot: [409, 'You already have an appointment at this time'],
   prescriptions_appointment_id_key: [409, 'A prescription already exists for this appointment'],
   reviews_appointment_id_key: [409, 'You have already reviewed this visit'],
+  fk_reviews_appointment: [403, 'You can only review your own visits'],
   lab_tests_name_key: [409, 'A lab test with this name already exists'],
   uq_prescription_items_medicine: [409, 'This medicine is already in the prescription'],
   uq_order_items_medicine: [409, 'This medicine is listed twice in the order'],
@@ -58,6 +59,14 @@ export function errorHandler(err, req, res, _next) {
       error = AppError.badRequest('Request body is not valid JSON');
     } else if (err.type === 'entity.too.large') {
       error = new AppError(413, 'Request body is too large');
+    } else if (err.name === 'MulterError') {
+      // file upload problems (too big, too many files, wrong field name)
+      const messages = {
+        LIMIT_FILE_SIZE: 'File is too large (max 5 MB)',
+        LIMIT_FILE_COUNT: 'Upload only one file',
+        LIMIT_UNEXPECTED_FILE: 'Upload the file in the "report" field',
+      };
+      error = AppError.badRequest(messages[err.code] ?? 'File upload failed');
     } else if (err.code && typeof err.code === 'string') {
       error = fromPostgresError(err) ?? err;
     }

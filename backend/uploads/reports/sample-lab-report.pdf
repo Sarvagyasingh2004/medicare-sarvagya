@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1313 >>
+stream
+BT /F2 18 Tf 50 780 Td (MediCare Diagnostics) Tj ET
+BT /F1 10 Tf 50 762 Td (Smart Hospital & Pharmacy Management System  |  SAMPLE REPORT - for demo purposes only) Tj ET
+BT /F2 12 Tf 50 725 Td (Lipid Profile / CBC / HbA1c - Sample Laboratory Report) Tj ET
+BT /F1 11 Tf 50 700 Td (Sample collected: as per booking    Report status: REPORT READY) Tj ET
+BT /F2 11 Tf 50 665 Td (Test                              Result          Reference range) Tj ET
+BT /F1 11 Tf 50 645 Td (Total Cholesterol                 182 mg/dL       < 200 mg/dL) Tj ET
+BT /F1 11 Tf 50 627 Td (HDL Cholesterol                   48 mg/dL        > 40 mg/dL) Tj ET
+BT /F1 11 Tf 50 609 Td (LDL Cholesterol                   112 mg/dL       < 130 mg/dL) Tj ET
+BT /F1 11 Tf 50 591 Td (Triglycerides                     138 mg/dL       < 150 mg/dL) Tj ET
+BT /F1 11 Tf 50 573 Td (Haemoglobin                       13.6 g/dL       12.0 - 16.0 g/dL) Tj ET
+BT /F1 11 Tf 50 555 Td (HbA1c                             5.6 %           < 5.7 %) Tj ET
+BT /F1 11 Tf 50 520 Td (Interpretation: All values are within normal limits.) Tj ET
+BT /F1 9 Tf 50 470 Td (This is a computer-generated sample report used by the MediCare demo application.) Tj ET
+BT /F1 9 Tf 50 456 Td (It does not contain real patient data and must not be used for medical decisions.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001616 00000 n 
+0000001684 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1759
+%%EOF
