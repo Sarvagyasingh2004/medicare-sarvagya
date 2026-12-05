@@ -1,0 +1,20 @@
+// API tests: reviews (bonus). Run all suites with: npm run test:api
+import { call, check, assert, tokens, done } from './lib.mjs';
+const { P, R, DR, A } = await tokens();
+let appt = (await call('GET', '/appointments/5', P)).data;
+assert('Priya #5 (completed, not reviewed) canReview=true', appt.canReview === true);
+const before = (await call('GET', '/doctors/1', P)).data;
+const r = check('Priya reviews Dr Rao visit #5 (5 stars)', await call('POST', '/reviews', P, { appointmentId: 5, rating: 5, comment: 'Explained my ECG clearly and was very reassuring.' }), 201, 'rating is now');
+console.log(`    Dr Rao: ${before.rating} (${before.reviewCount}) -> ${r.data.doctorRating} (${r.data.doctorReviewCount})`);
+const after = (await call('GET', '/doctors/1', P)).data;
+assert('profile shows new rating + newest review first', after.rating === r.data.doctorRating && after.reviews[0].patientName === 'Priya S.');
+check('review the same visit again', await call('POST', '/reviews', P, { appointmentId: 5, rating: 4 }), 409, 'already reviewed');
+appt = (await call('GET', '/appointments/5', P)).data; assert('canReview now false', appt.canReview === false);
+check("Priya reviews Rahul's visit #19", await call('POST', '/reviews', P, { appointmentId: 19, rating: 1 }), 403);
+check('review an upcoming (CONFIRMED) visit #20', await call('POST', '/reviews', P, { appointmentId: 20, rating: 5 }), 400, 'completed visit');
+check('review a CANCELLED visit #13', await call('POST', '/reviews', P, { appointmentId: 13, rating: 5 }), 400, 'completed visit');
+check('rating 6', await call('POST', '/reviews', P, { appointmentId: 5, rating: 6 }), 400, 'Validation');
+check('rating 4.5', await call('POST', '/reviews', P, { appointmentId: 5, rating: 4.5 }), 400, 'Validation');
+check('doctor cannot review', await call('POST', '/reviews', DR, { appointmentId: 5, rating: 5 }), 403);
+check('appointment 9999', await call('POST', '/reviews', P, { appointmentId: 9999, rating: 5 }), 404);
+done();
