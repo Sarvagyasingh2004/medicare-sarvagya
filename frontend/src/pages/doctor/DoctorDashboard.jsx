@@ -7,7 +7,7 @@ import api from '../../api/client';
 import useFetch from '../../hooks/useFetch';
 import { useAuth } from '../../context/AuthContext';
 import { displayName, formatDate, formatTime, humanize } from '../../utils/format';
-import { greeting } from '../dashboard/RoleDashboard';
+import { greeting } from '../../utils/greeting';
 import {
   Avatar, Button, Card, CardHeader, EmptyState, ErrorState, PageHeader, Skeleton, StarRating, StatCard, StatusBadge,
 } from '../../components/ui';

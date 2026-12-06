@@ -10,7 +10,7 @@ import api from '../../api/client';
 import useFetch from '../../hooks/useFetch';
 import { useAuth } from '../../context/AuthContext';
 import { displayName, formatCurrency, formatDate, formatFriendlyDate, formatTime } from '../../utils/format';
-import { greeting } from '../dashboard/RoleDashboard';
+import { greeting } from '../../utils/greeting';
 import { useAppointmentActions } from '../../components/appointments/AppointmentActions';
 import {
   Avatar, Button, Card, CardHeader, EmptyState, ErrorState, PageHeader, Skeleton, StatCard, StatusBadge,

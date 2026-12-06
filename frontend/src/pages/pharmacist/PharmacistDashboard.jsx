@@ -11,7 +11,7 @@ import api, { getErrorMessage } from '../../api/client';
 import useFetch from '../../hooks/useFetch';
 import { useAuth } from '../../context/AuthContext';
 import { displayName, formatCurrency, formatDate, timeAgo } from '../../utils/format';
-import { greeting } from '../dashboard/RoleDashboard';
+import { greeting } from '../../utils/greeting';
 import RestockModal from '../../components/medicines/RestockModal';
 import {
   Badge, Button, Card, CardHeader, EmptyState, ErrorState, PageHeader, Skeleton, StatCard, StatusBadge,

@@ -5,7 +5,6 @@ import AppLayout from './components/layout/AppLayout';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
-import RoleDashboard from './pages/dashboard/RoleDashboard';
 import PatientDashboard from './pages/patient/PatientDashboard';
 import DoctorsPage from './pages/patient/DoctorsPage';
 import DoctorProfilePage from './pages/patient/DoctorProfilePage';
@@ -24,6 +23,7 @@ import { PatientOrdersPage, PatientPrescriptionsPage } from './pages/patient/Pat
 import PatientLabPage from './pages/patient/LabPage';
 import DoctorLabPage from './pages/doctor/DoctorLabPage';
 import LabDeskPage from './pages/admin/LabDeskPage';
+import AdminDashboard from './pages/admin/AdminDashboard';
 import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
 import MedicinesPage from './pages/pharmacist/MedicinesPage';
 import AlertsPage from './pages/pharmacist/AlertsPage';
@@ -79,7 +79,7 @@ export default function App() {
             <Route path="/pharmacy/prescriptions/:id" element={<PrescriptionDetailPage />} />
           </Route>
           <Route element={<ProtectedRoute roles={['ADMIN']} />}>
-            <Route path="/admin" element={<RoleDashboard />} />
+            <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/admin/lab" element={<LabDeskPage />} />
           </Route>
         </Route>
