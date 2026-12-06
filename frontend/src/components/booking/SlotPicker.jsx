@@ -55,7 +55,7 @@ export function Calendar({ value, onChange, weeklyOff }) {
           <ChevronRight className="size-5" />
         </button>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-400">
+      <div className="grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-500">
         {WEEK.map((d) => <div key={d} className="py-1">{d}</div>)}
       </div>
       <div className="grid grid-cols-7 gap-1">
@@ -108,7 +108,7 @@ export function SlotGrid({ doctorId, date, value, onChange, refreshKey = 0, curr
   );
 
   if (!date) return <p className="text-sm text-slate-500">Pick a date to see available times.</p>;
-  if (loading) {
+  if (loading || !data) {
     return (
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {Array.from({ length: 8 }, (_, i) => <Skeleton key={i} className="h-10" />)}

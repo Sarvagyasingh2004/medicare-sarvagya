@@ -25,4 +25,6 @@ export const nameRule = z
   .string()
   .trim()
   .min(2, 'Name must be at least 2 characters')
-  .max(100, 'Name is too long');
+  .max(100, 'Name is too long')
+  // Same rule as the backend: letters in any language, spaces and . ' -
+  .regex(/^[\p{L}\p{M}][\p{L}\p{M} .'-]*$/u, "Name can only contain letters, spaces and . ' -");

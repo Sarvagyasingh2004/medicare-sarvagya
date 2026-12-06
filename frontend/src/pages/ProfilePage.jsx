@@ -116,7 +116,7 @@ function ProfileForm({ me, onSaved }) {
 
         {isPatient && (
           <fieldset className="grid gap-4 sm:grid-cols-2">
-            <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Health information - your doctors see this</legend>
+            <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Health information - your doctors see this</legend>
             <Input label="Date of birth" type="date" max={today()} error={errors.dateOfBirth?.message} {...register('dateOfBirth')} />
             <div className="grid grid-cols-2 gap-3">
               <Select label="Gender" {...register('gender')}>
@@ -134,7 +134,7 @@ function ProfileForm({ me, onSaved }) {
 
         {isDoctor && (
           <fieldset className="grid gap-4 sm:grid-cols-2">
-            <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Practice - shown to patients</legend>
+            <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Practice - shown to patients</legend>
             <div>
               <Input label="Specialization" list="profile-specializations" error={errors.specialization?.message} hint="Patients find you by this in search" {...register('specialization')} />
               <datalist id="profile-specializations">{(specs.data ?? []).map((sp) => <option key={sp.name} value={sp.name} />)}</datalist>
@@ -167,6 +167,7 @@ function ProfileForm({ me, onSaved }) {
 }
 
 function PasswordForm() {
+  const { replaceToken } = useAuth();
   const {
     register, handleSubmit, reset, setError, formState: { errors, isSubmitting },
   } = useForm({ resolver: zodResolver(passwordSchema), defaultValues: { currentPassword: '', newPassword: '', confirmPassword: '' } });
@@ -174,6 +175,7 @@ function PasswordForm() {
   const onSubmit = async ({ currentPassword, newPassword }) => {
     try {
       const res = await api.patch('/auth/change-password', { currentPassword, newPassword });
+      if (res.data.data?.token) replaceToken(res.data.data.token); // stay logged in on this device
       toast.success(res.data.message || 'Password changed');
       reset();
     } catch (err) {

@@ -66,9 +66,13 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  // After a password change the server invalidates old tokens and sends a
+  // new one for this tab - store it so the user stays logged in here.
+  const replaceToken = useCallback((token) => localStorage.setItem(TOKEN_KEY, token), []);
+
   const value = useMemo(
-    () => ({ user, loading, login, register, logout, refreshUser: loadMe }),
-    [user, loading, login, register, logout, loadMe]
+    () => ({ user, loading, login, register, logout, refreshUser: loadMe, replaceToken }),
+    [user, loading, login, register, logout, loadMe, replaceToken]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
