@@ -28,7 +28,9 @@ export const nameField = z
   .string({ error: 'Name is required' })
   .trim()
   .min(2, 'Name must be at least 2 characters')
-  .max(100, 'Name is too long');
+  .max(100, 'Name is too long')
+  // Letters in any language, spaces and . ' - (e.g. "Dr. A. D'Souza-Rao")
+  .regex(/^[\p{L}\p{M}][\p{L}\p{M} .'-]*$/u, 'Name can only contain letters, spaces and . \' -');
 
 // 'YYYY-MM-DD' that is a real calendar date
 export const dateField = z

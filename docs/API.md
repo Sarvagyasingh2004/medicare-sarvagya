@@ -27,9 +27,9 @@ Missing/invalid token → `401`. Logged in but wrong role → `403`.
 | POST | `/logout` | Any | Client deletes its token (JWT is stateless). |
 | GET | `/me` | Any | Current user + role profile (patient health info / doctor practice info). |
 | PATCH | `/me` | Any | Update `name, phone`; patient: `dateOfBirth, gender, bloodGroup, address, allergies, emergencyContact`; doctor: `specialization, qualifications, experienceYears, consultationFee, bio, startTime, endTime, slotDurationMinutes, weeklyOff`. |
-| PATCH | `/change-password` | Any | Body: `currentPassword, newPassword`. |
+| PATCH | `/change-password` | Any | Body: `currentPassword, newPassword`. Returns a fresh `token`; every token issued before the change stops working (`401`). |
 
-Rules: password 6–72 chars with a letter and a number; phone = 10-digit Indian mobile; email unique (case-insensitive) → `409`; login is rate-limited (20 failed attempts / 15 min → `429`).
+Rules: name = letters (any language), spaces and `. ' -`; password 6–72 chars with a letter and a number; phone = 10-digit Indian mobile; email unique (case-insensitive) → `409`; login is rate-limited (20 failed attempts / 15 min → `429`). Tokens are HS256 JWTs (algorithm pinned on verify); the user is re-loaded on every request, so deactivated accounts are rejected immediately.
 
 ---
 
@@ -38,7 +38,7 @@ Rules: password 6–72 chars with a letter and a number; phone = 10-digit Indian
 | Method | Path | Description |
 |---|---|---|
 | GET | `/` | Search + filter + sort + paginate active doctors. |
-| GET | `/specializations` | Specializations with doctor counts (for filter chips). |
+| GET | `/specializations` | Specializations with doctor counts (for filter chips). Any logged-in role. |
 | GET | `/:id` | Profile: bio, qualifications, fee, timings, weekly off, rating, next free slot, latest 5 reviews. |
 | GET | `/:id/reviews` | All reviews, paginated. |
 | GET | `/:id/slots?date=YYYY-MM-DD` | Live slots for one day: `AVAILABLE` / `BOOKED` / `PAST`. |

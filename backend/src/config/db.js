@@ -20,9 +20,11 @@ export const pool = new Pool({
   connectionString: env.DATABASE_URL,
   max: 10, // at most 10 connections at the same time
   idleTimeoutMillis: 30_000,
+  connectionTimeoutMillis: 5_000, // under heavy load, fail fast instead of waiting forever for a free connection
   // Every connection uses the hospital's timezone, so CURRENT_DATE and
   // LOCALTIMESTAMP in SQL mean "today / now in India" (see APP_TIMEZONE).
-  options: `-c TimeZone=${env.APP_TIMEZONE}`,
+  // statement_timeout: no single query may run longer than 10 s.
+  options: `-c TimeZone=${env.APP_TIMEZONE} -c statement_timeout=10000`,
 });
 
 pool.on('error', (err) => {

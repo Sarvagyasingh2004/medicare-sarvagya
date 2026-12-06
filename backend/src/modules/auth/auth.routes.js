@@ -6,12 +6,12 @@ import {
 } from './auth.schemas.js';
 import { validate } from '../../middlewares/validate.js';
 import { authenticate } from '../../middlewares/auth.js';
-import { authLimiter } from '../../middlewares/rateLimiter.js';
+import { authLimiter, registerLimiter } from '../../middlewares/rateLimiter.js';
 
 const router = Router();
 
 // Public
-router.post('/register', authLimiter, validate({ body: registerSchema }), controller.register);
+router.post('/register', registerLimiter, validate({ body: registerSchema }), controller.register);
 router.post('/login',    authLimiter, validate({ body: loginSchema }),    controller.login);
 
 // Logged-in users (any role)

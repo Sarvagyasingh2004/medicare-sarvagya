@@ -31,6 +31,7 @@ export async function updateMe(req, res) {
 }
 
 export async function changePassword(req, res) {
-  await authService.changePassword(req.user.id, req.validated.body);
-  sendSuccess(res, { message: 'Password changed successfully' });
+  // Other sessions (old tokens) are logged out; this one gets a new token
+  const data = await authService.changePassword(req.user.id, req.validated.body);
+  sendSuccess(res, { message: 'Password changed. Other devices have been logged out.', data });
 }

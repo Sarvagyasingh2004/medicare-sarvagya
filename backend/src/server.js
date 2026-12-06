@@ -17,6 +17,10 @@ async function start() {
     console.log(`🚀 MediCare API running on http://localhost:${env.PORT} (${env.NODE_ENV})`);
     console.log(`   Health check: http://localhost:${env.PORT}/api/health`);
   });
+  // Don't let slow or idle clients hold connections open ("slowloris" attacks).
+  server.headersTimeout = 15_000;  // must send all headers within 15 s
+  server.requestTimeout = 60_000;  // whole request (incl. a 5 MB upload) within 60 s
+  server.keepAliveTimeout = 5_000; // close idle keep-alive connections after 5 s
 
   // Graceful shutdown: finish in-flight requests, then close DB connections.
   const shutdown = (signal) => {

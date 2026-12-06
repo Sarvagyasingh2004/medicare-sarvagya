@@ -56,7 +56,7 @@ export async function registerPatient({ name, email, password, phone }) {
 // ---------------------------------------------------------------------
 export async function login({ email, password }) {
   const { rows } = await query(
-    `SELECT id, name, email, phone, role, is_active, password_hash
+    `SELECT id, name, email, phone, role, is_active, password_hash, token_version
        FROM users
       WHERE LOWER(email) = LOWER($1)`,
     [email]
@@ -193,5 +193,13 @@ export async function changePassword(userId, { currentPassword, newPassword }) {
   }
 
   const newHash = await bcrypt.hash(newPassword, env.BCRYPT_SALT_ROUNDS);
-  await query('UPDATE users SET password_hash = $1 WHERE id = $2', [newHash, userId]);
+  // Bump the token version: every token issued before now stops working
+  // (other devices, or a stolen token). Then hand this user a fresh one.
+  const { rows: updated } = await query(
+    `UPDATE users SET password_hash = $1, token_version = token_version + 1
+      WHERE id = $2
+      RETURNING id, email, role, token_version`,
+    [newHash, userId]
+  );
+  return { token: signToken(updated[0]) };
 }

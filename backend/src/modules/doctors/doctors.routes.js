@@ -8,10 +8,15 @@ import { idParam } from '../../utils/validators.js';
 
 const router = Router();
 
-router.use(authenticate, authorize('PATIENT', 'ADMIN'));
+router.use(authenticate);
 
+// The list of specializations is not private: every logged-in role may read it
+// (a doctor's profile page uses it for suggestions).
+router.get('/specializations', controller.specializations);
+
+// Everything else: patients and admins only
+router.use(authorize('PATIENT', 'ADMIN'));
 router.get('/',                 validate({ query: listDoctorsQuery }),           controller.list);
-router.get('/specializations',                                                    controller.specializations);
 router.get('/:id',              validate({ params: idParam }),                    controller.profile);
 router.get('/:id/reviews',      validate({ params: idParam, query: reviewsQuery }), controller.reviews);
 router.get('/:id/slots',        validate({ params: idParam, query: slotsQuery }),   controller.slots);

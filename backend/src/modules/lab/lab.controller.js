@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { AppError } from '../../utils/AppError.js';
 import * as service from './lab.service.js';
 import { sendSuccess } from '../../utils/response.js';
 
@@ -37,8 +38,30 @@ export async function updateStatus(req, res) {
   sendSuccess(res, { message: `Status updated to ${booking.status}`, data: booking });
 }
 
+// The first bytes of a file ("magic number") tell what it really is.
+// The browser's declared type can be faked, these bytes can't.
+const SIGNATURES = {
+  'application/pdf': [0x25, 0x50, 0x44, 0x46],        // %PDF
+  'image/png': [0x89, 0x50, 0x4e, 0x47],              // .PNG
+  'image/jpeg': [0xff, 0xd8, 0xff],
+};
+
+async function assertRealFileType(file) {
+  const handle = await fs.promises.open(file.path, 'r');
+  try {
+    const { buffer } = await handle.read(Buffer.alloc(8), 0, 8, 0);
+    const expected = SIGNATURES[file.mimetype] ?? [];
+    if (!expected.length || !expected.every((byte, i) => buffer[i] === byte)) {
+      throw AppError.badRequest('File content does not match its type - upload a real PDF, PNG or JPG');
+    }
+  } finally {
+    await handle.close();
+  }
+}
+
 export async function uploadReport(req, res) {
   try {
+    if (req.file) await assertRealFileType(req.file); // "no file" is reported by the service
     const booking = await service.attachReport(req.validated.params.id, req.user, req.file);
     sendSuccess(res, { message: 'Report uploaded. Status: REPORT_READY', data: booking });
   } catch (err) {

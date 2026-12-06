@@ -10,6 +10,7 @@ import { env } from './config/env.js';
 import routes from './routes/index.js';
 import { apiLimiter } from './middlewares/rateLimiter.js';
 import { notFound, errorHandler } from './middlewares/errorHandler.js';
+import { rejectNullBytes } from './middlewares/rejectNullBytes.js';
 
 const app = express();
 
@@ -38,6 +39,7 @@ app.use(
 app.use(express.json({ limit: '100kb' }));            // JSON bodies, size-capped
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
 app.use(compression());                                // gzip responses
+app.use(rejectNullBytes);                              // '\0' in input -> 400 (PostgreSQL can't store it)
 
 // --- Logging --------------------------------------------------------
 if (env.NODE_ENV !== 'test') {

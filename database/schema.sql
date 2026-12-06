@@ -22,6 +22,7 @@ DROP TABLE IF EXISTS symptom_mappings, reviews, lab_bookings, lab_tests, order_i
 DROP TYPE IF EXISTS user_role, gender_type, appointment_status,
     order_status, lab_booking_status CASCADE;
 DROP FUNCTION IF EXISTS set_updated_at CASCADE;
+DROP FUNCTION IF EXISTS doctor_next_free_slot(BIGINT, INT);
 DROP FUNCTION IF EXISTS doctor_day_slots CASCADE;
 
 -- ---------------------------------------------------------------------
@@ -54,6 +55,7 @@ CREATE TABLE users (
     phone          VARCHAR(10),
     role           user_role    NOT NULL DEFAULT 'PATIENT',
     is_active      BOOLEAN      NOT NULL DEFAULT TRUE,    -- soft delete / deactivate
+    token_version  INT          NOT NULL DEFAULT 0,    -- +1 on password change: older login tokens stop working
     created_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
     updated_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
 
@@ -351,6 +353,30 @@ RETURNS TABLE (slot_time TIME, is_booked BOOLEAN, is_past BOOLEAN) AS $$
        AND (d.weekly_off IS NULL OR EXTRACT(DOW FROM p_date)::INT <> d.weekly_off)
      ORDER BY 1;
 $$ LANGUAGE sql STABLE;
+
+-- First free slot of a doctor within the next p_days days.
+-- Checks one day at a time and stops at the first day that has a free slot,
+-- instead of building every slot of every day and sorting them (much faster
+-- for the doctor list). Uses doctor_day_slots(), so the rules stay in one place.
+CREATE FUNCTION doctor_next_free_slot(p_doctor_id BIGINT, p_days INT)
+RETURNS TABLE (slot_date DATE, slot_time TIME) AS $$
+DECLARE
+    v_day DATE;
+BEGIN
+    FOR i IN 0..p_days LOOP
+        v_day := CURRENT_DATE + i;
+        RETURN QUERY
+            SELECT v_day, s.slot_time
+              FROM doctor_day_slots(p_doctor_id, v_day) s
+             WHERE NOT s.is_booked AND NOT s.is_past
+             ORDER BY s.slot_time
+             LIMIT 1;
+        IF FOUND THEN
+            RETURN;
+        END IF;
+    END LOOP;
+END;
+$$ LANGUAGE plpgsql STABLE;
 
 -- ---------------------------------------------------------------------
 -- updated_at triggers
