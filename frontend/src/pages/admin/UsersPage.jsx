@@ -27,7 +27,7 @@ export function AccountToggle({ user, onDone, size = 'md' }) {
   const { user: me } = useAuth();
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
-  if (user.id === me.id) return <span className="text-xs text-slate-400">(you)</span>;
+  if (user.id === me.id) return <span className="text-xs text-slate-500">(you)</span>;
 
   const run = async () => {
     setBusy(true);
@@ -156,7 +156,7 @@ export default function UsersPage() {
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <Avatar name={u.name} size="sm" />
                   <div className="min-w-0">
-                    <p className={`font-medium ${u.isActive ? 'text-slate-900' : 'text-slate-400 line-through'}`}>
+                    <p className={`font-medium ${u.isActive ? 'text-slate-900' : 'text-slate-500 line-through'}`}>
                       {profileLink(u) ? <Link to={profileLink(u)} className="hover:underline">{u.name}</Link> : u.name}
                     </p>
                     <p className="truncate text-sm text-slate-500">{u.email} · {u.phone}{u.specialization ? ` · ${u.specialization}` : ''}</p>
@@ -164,7 +164,7 @@ export default function UsersPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge tone={ROLE_TONE[u.role]}>{ROLE_LABEL[u.role]}</Badge>
-                  <span className="hidden w-28 text-right text-xs text-slate-400 md:block">joined {timeAgo(u.createdAt)}</span>
+                  <span className="hidden w-28 text-right text-xs text-slate-500 md:block">joined {timeAgo(u.createdAt)}</span>
                   <AccountToggle user={u} onDone={refetch} size="sm" />
                 </div>
               </div>

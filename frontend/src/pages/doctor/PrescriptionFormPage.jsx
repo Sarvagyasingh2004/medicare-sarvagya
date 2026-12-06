@@ -172,7 +172,7 @@ export default function PrescriptionFormPage() {
                           <p className="text-xs text-slate-500">{it.category}{it.stockNote && <span className="text-amber-700"> · {it.stockNote}</span>}</p>
                         </div>
                         {canEditMedicines && (
-                          <button onClick={() => setItems((l) => l.filter((_, j) => j !== i))} className="rounded p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600" aria-label={`Remove ${it.name}`}>
+                          <button onClick={() => setItems((l) => l.filter((_, j) => j !== i))} className="rounded p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-600" aria-label={`Remove ${it.name}`}>
                             <Trash2 className="size-4" />
                           </button>
                         )}
@@ -211,7 +211,7 @@ export default function PrescriptionFormPage() {
                   <label key={t.id} className={`flex cursor-pointer items-center gap-3 rounded-lg border p-3 text-sm transition ${labTestIds.includes(t.id) ? 'border-violet-400 bg-violet-50' : 'border-slate-200 hover:bg-slate-50'}`}>
                     <input
                       type="checkbox"
-                      className="size-4 accent-violet-600"
+                      className="size-5 accent-violet-600"
                       checked={labTestIds.includes(t.id)}
                       onChange={(e) => setLabTestIds((ids) => (e.target.checked ? [...ids, t.id] : ids.filter((x) => x !== t.id)))}
                     />

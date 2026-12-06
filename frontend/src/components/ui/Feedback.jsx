@@ -24,7 +24,7 @@ export function EmptyState({ icon: Icon = Inbox, title = 'Nothing here yet', mes
   return (
     <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
       <div className="mb-3 rounded-full bg-slate-100 p-3">
-        <Icon className="size-6 text-slate-400" aria-hidden />
+        <Icon className="size-6 text-slate-500" aria-hidden />
       </div>
       <p className="font-medium text-slate-700">{title}</p>
       {message && <p className="mt-1 max-w-sm text-sm text-slate-500">{message}</p>}

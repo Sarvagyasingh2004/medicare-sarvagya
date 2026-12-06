@@ -30,7 +30,7 @@ function MiniStat({ to, icon: Icon, label, value, tone }) {
       <Icon className={`size-5 ${tone}`} aria-hidden />
       <span className="flex-1 text-sm text-slate-600">{label}</span>
       <span className="text-lg font-semibold text-slate-900">{value}</span>
-      <ChevronRight className="size-4 text-slate-400" aria-hidden />
+      <ChevronRight className="size-4 text-slate-500" aria-hidden />
     </Link>
   );
 }
@@ -146,7 +146,7 @@ export default function AdminDashboard() {
           {loading ? <div className="p-5"><Skeleton className="h-40" /></div> : data.tables.latestAppointments.length === 0 ? (
             <div className="p-5"><EmptyState icon={CalendarDays} title="No bookings yet" /></div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Latest bookings">
               <table className="w-full text-sm">
                 <thead className="border-y border-slate-100 bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                   <tr><th className="px-5 py-2 font-medium">Patient</th><th className="px-5 py-2 font-medium">Doctor</th><th className="px-5 py-2 font-medium">When</th><th className="px-5 py-2 font-medium">Status</th></tr>
@@ -154,8 +154,8 @@ export default function AdminDashboard() {
                 <tbody className="divide-y divide-slate-100">
                   {data.tables.latestAppointments.map((a) => (
                     <tr key={a.id}>
-                      <td className="px-5 py-2.5"><p className="font-medium text-slate-800">{a.patientName}</p><p className="text-xs text-slate-400">booked {timeAgo(a.bookedAt)}</p></td>
-                      <td className="px-5 py-2.5"><p className="text-slate-700">{a.doctorName}</p><p className="text-xs text-slate-400">{a.specialization}</p></td>
+                      <td className="px-5 py-2.5"><p className="font-medium text-slate-800">{a.patientName}</p><p className="text-xs text-slate-500">booked {timeAgo(a.bookedAt)}</p></td>
+                      <td className="px-5 py-2.5"><p className="text-slate-700">{a.doctorName}</p><p className="text-xs text-slate-500">{a.specialization}</p></td>
                       <td className="whitespace-nowrap px-5 py-2.5 text-slate-700">{formatFriendlyDate(a.date)}, {formatTime(a.slotTime)}</td>
                       <td className="px-5 py-2.5"><StatusBadge status={a.status} /></td>
                     </tr>
@@ -175,7 +175,7 @@ export default function AdminDashboard() {
                   <li key={r.userId}>
                     <Link to={`/admin/patients/${r.patientId}`} className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm hover:bg-slate-50">
                       <span className="min-w-0"><span className="block truncate font-medium text-slate-800">{r.name}</span><span className="block truncate text-xs text-slate-500">{r.email}</span></span>
-                      <span className="shrink-0 text-xs text-slate-400">{timeAgo(r.registeredAt)}</span>
+                      <span className="shrink-0 text-xs text-slate-500">{timeAgo(r.registeredAt)}</span>
                     </Link>
                   </li>
                 ))}

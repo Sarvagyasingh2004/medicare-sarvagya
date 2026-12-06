@@ -139,7 +139,7 @@ export default function CheckoutPage() {
                       </div>
                       <QuantityStepper value={i.quantity} max={500} onChange={(q) => setQty(i.medicineId, q)} size="sm" />
                       <p className="w-24 text-right font-semibold text-slate-800">{formatCurrency(i.price * i.quantity)}</p>
-                      <button onClick={() => removeItem(i.medicineId)} className="self-end rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 sm:self-auto" aria-label={`Remove ${i.name}`}>
+                      <button onClick={() => removeItem(i.medicineId)} className="self-end rounded p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 sm:self-auto" aria-label={`Remove ${i.name}`}>
                         <Trash2 className="size-4" />
                       </button>
                     </div>

@@ -24,6 +24,26 @@
   body {
     @apply bg-slate-50 text-slate-800;
   }
+  /* Grid items default to "at least as wide as my content", which pushes
+     wide tables/charts past the screen on phones. Let them shrink instead -
+     wide content then scrolls inside its own card (overflow-x-auto). */
+  .grid > * {
+    min-width: 0;
+  }
+  /* Scrolling boxes must also contain their absolutely-positioned children
+     (e.g. screen-reader-only table labels), or those escape and widen the page. */
+  .overflow-x-auto {
+    position: relative;
+  }
+  /* Comfortable tap targets (WCAG 2.2: at least 24 x 24 px) for plain text
+     links. :where() has zero specificity, so links styled as flex/block by
+     utility classes keep their own layout. */
+  :where(a[href]) {
+    display: inline-block;
+    min-height: 1.5rem;
+    min-width: 1.5rem;
+    padding-block: 0.125rem;
+  }
   /* Visible keyboard focus everywhere (accessibility) */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-600;

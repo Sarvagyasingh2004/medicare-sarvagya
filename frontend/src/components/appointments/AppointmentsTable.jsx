@@ -62,7 +62,7 @@ export default function AppointmentsTable({
         <EmptyState icon={CalendarDays} title="No appointments found" message="Try another tab or clear the filters." />
       ) : (
         <>
-          <Card className={`overflow-x-auto ${loading ? 'opacity-60' : ''}`}>
+          <Card className={`overflow-x-auto ${loading ? 'opacity-60' : ''}`} tabIndex={0} role="region" aria-label="Appointments table">
             <table className="w-full text-sm">
               <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                 <tr>

@@ -62,9 +62,9 @@ export function PatientsAdminPage() {
                 </div>
                 <div className="hidden text-right text-sm sm:block sm:w-36">
                   <p className="text-slate-700">{p.totalAppointments} visit{p.totalAppointments === 1 ? '' : 's'}</p>
-                  <p className="text-xs text-slate-400">{p.lastVisit ? `last ${formatDate(p.lastVisit)}` : 'no visits yet'}</p>
+                  <p className="text-xs text-slate-500">{p.lastVisit ? `last ${formatDate(p.lastVisit)}` : 'no visits yet'}</p>
                 </div>
-                <ChevronRight className="size-4 text-slate-400" aria-hidden />
+                <ChevronRight className="size-4 text-slate-500" aria-hidden />
               </Link>
             ))}
           </Card>
@@ -186,7 +186,7 @@ export function PatientDetailAdminPage() {
             </p>
             {p.allergies && <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-rose-700"><ShieldAlert className="size-4" /> Allergic to {p.allergies}</p>}
             <ul className="mt-3 grid gap-1.5 text-sm text-slate-600 sm:grid-cols-2">
-              {info.map((i) => <li key={i.value} className="flex items-center gap-2"><i.icon className="size-4 text-slate-400" aria-hidden /><span className="truncate">{i.value}</span></li>)}
+              {info.map((i) => <li key={i.value} className="flex items-center gap-2"><i.icon className="size-4 text-slate-500" aria-hidden /><span className="truncate">{i.value}</span></li>)}
             </ul>
           </div>
           <div className="flex flex-wrap gap-2">

@@ -45,7 +45,7 @@ export default function PatientLabPage() {
                 <div className="mt-3 flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-slate-800">{formatCurrency(t.price)}</p>
-                    <p className="flex items-center gap-1 text-xs text-slate-400"><Clock className="size-3" aria-hidden />{t.turnaroundHours} h</p>
+                    <p className="flex items-center gap-1 text-xs text-slate-500"><Clock className="size-3" aria-hidden />{t.turnaroundHours} h</p>
                   </div>
                   <Button size="sm" variant="soft" onClick={() => setBookTest(t.id)} aria-label={`Book ${t.name}`}>Book</Button>
                 </div>

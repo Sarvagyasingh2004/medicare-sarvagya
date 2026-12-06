@@ -49,7 +49,7 @@ function ReportCard({ report }) {
         <div className="mt-4 grid grid-cols-2 gap-3">
           <Input label="From" type="date" value={from} onChange={(e) => { setFrom(e.target.value); setError(''); }} />
           <Input label="To" type="date" value={to} min={from || undefined} onChange={(e) => { setTo(e.target.value); setError(''); }} />
-          <p className="col-span-2 -mt-1 text-xs text-slate-400">Optional, {report.dateHint}. Leave empty for everything.</p>
+          <p className="col-span-2 -mt-1 text-xs text-slate-500">Optional, {report.dateHint}. Leave empty for everything.</p>
         </div>
       )}
       {error && <Alert type="error" className="mt-3">{error}</Alert>}

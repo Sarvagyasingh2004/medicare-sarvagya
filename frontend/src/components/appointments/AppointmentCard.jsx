@@ -28,7 +28,7 @@ export default function AppointmentCard({ appointment: a, actions }) {
             </Link>
             <p className="text-sm text-slate-500">{a.doctor.specialization}</p>
             <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-700">
-              <CalendarClock className="size-4 text-slate-400" aria-hidden />
+              <CalendarClock className="size-4 text-slate-500" aria-hidden />
               {formatFriendlyDate(a.date)}, {formatTime(a.slotTime)}
               <span className="text-slate-300">·</span>
               <span className="text-slate-500">#{a.id}</span>

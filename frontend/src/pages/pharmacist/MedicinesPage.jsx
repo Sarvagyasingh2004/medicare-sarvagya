@@ -139,8 +139,8 @@ export default function MedicinesPage() {
           </Select>
         </div>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm">
-          <label className="inline-flex cursor-pointer items-center gap-2 text-slate-600">
-            <input type="checkbox" className="size-4 rounded border-slate-300 accent-brand-700"
+          <label className="inline-flex min-h-8 cursor-pointer items-center gap-2 py-1 text-slate-600">
+            <input type="checkbox" className="size-5 rounded border-slate-300 accent-brand-700"
               checked={showDeleted} onChange={(e) => setFilter('deleted', e.target.checked ? '1' : '')} />
             Show deleted medicines
           </label>
@@ -164,7 +164,7 @@ export default function MedicinesPage() {
       ) : (
         <>
           {/* Desktop: table */}
-          <Card className={`hidden overflow-x-auto md:block ${loading ? 'opacity-60' : ''}`}>
+          <Card className={`hidden overflow-x-auto md:block ${loading ? 'opacity-60' : ''}`} tabIndex={0} role="region" aria-label="Medicines table">
             <table className="w-full text-sm">
               <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
                 <tr>
@@ -179,7 +179,7 @@ export default function MedicinesPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {data.map((m) => (
-                  <tr key={m.id} className={m.isActive === false ? 'bg-slate-50/70 text-slate-400' : ''}>
+                  <tr key={m.id} className={m.isActive === false ? 'bg-slate-50/70 text-slate-500' : ''}>
                     <td className="px-4 py-3">
                       <p className="font-medium text-slate-900">{m.name}</p>
                       {m.description && <p className="max-w-xs truncate text-xs text-slate-500">{m.description}</p>}
@@ -210,7 +210,7 @@ export default function MedicinesPage() {
                 <div className="mt-3 flex items-center justify-between gap-3 text-sm">
                   <p className="text-slate-600">
                     Stock <span className="font-semibold text-slate-900">{m.stock}</span>
-                    <span className="text-slate-400"> · </span>
+                    <span className="text-slate-500"> · </span>
                     <span className="whitespace-nowrap">Exp <span className={m.isExpired ? 'font-medium text-rose-600' : ''}>{formatDate(m.expiryDate)}</span></span>
                   </p>
                   <RowActions m={m} {...actions} />

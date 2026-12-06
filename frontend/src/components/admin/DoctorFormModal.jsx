@@ -106,7 +106,7 @@ export default function DoctorFormModal({ doctor, onClose, onSaved }) {
       <form id="doctor-form" noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {errors.root && <Alert type="error">{errors.root.message}</Alert>}
         <fieldset className="grid gap-4 sm:grid-cols-2">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Account</legend>
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Account</legend>
           <Input label="Full name" required placeholder="Dr. Meera Iyer" error={errors.name?.message} {...register('name')} />
           <Input label="Phone" required inputMode="numeric" maxLength={10} error={errors.phone?.message} {...register('phone')} />
           <Input label="Email (login)" required type="email" error={errors.email?.message} {...register('email')} />
@@ -114,7 +114,7 @@ export default function DoctorFormModal({ doctor, onClose, onSaved }) {
         </fieldset>
 
         <fieldset className="grid gap-4 sm:grid-cols-2">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Profile</legend>
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Profile</legend>
           <div>
             <Input label="Specialization" required list="specializations" placeholder="Cardiologist" error={errors.specialization?.message} {...register('specialization')} />
             <datalist id="specializations">{(specs.data ?? []).map((s) => <option key={s.name} value={s.name} />)}</datalist>
@@ -126,7 +126,7 @@ export default function DoctorFormModal({ doctor, onClose, onSaved }) {
         </fieldset>
 
         <fieldset className="grid gap-4 sm:grid-cols-4">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Working hours</legend>
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Working hours</legend>
           <Input label="Starts" required type="time" step="300" error={errors.startTime?.message} {...register('startTime')} />
           <Input label="Ends" required type="time" step="300" error={errors.endTime?.message} {...register('endTime')} />
           <Select label="Slot length" {...register('slotDurationMinutes')}>

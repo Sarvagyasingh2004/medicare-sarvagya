@@ -25,7 +25,7 @@ function Timeline({ order }) {
         <li key={s.label} className="flex items-start gap-3">
           <s.icon className={`mt-0.5 size-5 ${s.done ? s.tone ?? 'text-emerald-600' : 'text-slate-300'}`} aria-hidden />
           <div>
-            <p className={`text-sm font-medium ${s.done ? 'text-slate-800' : 'text-slate-400'}`}>{s.label}</p>
+            <p className={`text-sm font-medium ${s.done ? 'text-slate-800' : 'text-slate-500'}`}>{s.label}</p>
             {s.at && <p className="text-xs text-slate-500">{formatDate(s.at.slice(0, 10))} · {timeAgo(s.at)}</p>}
           </div>
         </li>
@@ -84,7 +84,7 @@ export default function OrderDetailPage() {
       <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
         <Card>
           <CardHeader title="Items" />
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Order items">
             <table className="w-full text-sm">
               <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                 <tr><th className="px-5 py-3 font-medium">Medicine</th><th className="px-5 py-3 font-medium">Qty</th><th className="px-5 py-3 text-right font-medium">Price</th><th className="px-5 py-3 text-right font-medium">Total</th></tr>
@@ -111,8 +111,8 @@ export default function OrderDetailPage() {
           {isStaff && (
             <Card className="space-y-2 p-5 text-sm">
               <p className="font-semibold text-slate-800">{o.patient.name}</p>
-              <p className="flex items-center gap-2 text-slate-600"><Phone className="size-4 text-slate-400" /> {o.patient.phone}</p>
-              {o.patient.address && <p className="flex items-start gap-2 text-slate-600"><MapPin className="mt-0.5 size-4 text-slate-400" /> {o.patient.address}</p>}
+              <p className="flex items-center gap-2 text-slate-600"><Phone className="size-4 text-slate-500" /> {o.patient.phone}</p>
+              {o.patient.address && <p className="flex items-start gap-2 text-slate-600"><MapPin className="mt-0.5 size-4 text-slate-500" /> {o.patient.address}</p>}
             </Card>
           )}
         </div>

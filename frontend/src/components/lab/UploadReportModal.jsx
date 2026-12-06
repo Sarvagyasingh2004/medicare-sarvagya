@@ -71,7 +71,7 @@ export default function UploadReportModal({ booking, onClose, onUploaded }) {
           onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files[0]); }}
           className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-slate-300 px-4 py-8 text-center hover:border-brand-500 hover:bg-brand-50/40"
         >
-          {file ? <FileCheck2 className="size-8 text-emerald-600" aria-hidden /> : <Upload className="size-8 text-slate-400" aria-hidden />}
+          {file ? <FileCheck2 className="size-8 text-emerald-600" aria-hidden /> : <Upload className="size-8 text-slate-500" aria-hidden />}
           <span className="text-sm font-medium text-slate-700">{file ? file.name : 'Click to choose a file, or drop it here'}</span>
           <span className="text-xs text-slate-500">{file ? `${(file.size / 1024).toFixed(0)} KB` : `PDF, PNG or JPG · max ${MAX_MB} MB`}</span>
         </button>

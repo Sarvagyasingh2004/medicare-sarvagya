@@ -1,4 +1,5 @@
 // One appointment in detail, with the actions allowed for its status.
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, CalendarClock, FileText, Hash, IndianRupee, MessageSquareText, Star } from 'lucide-react';
 import api from '../../api/client';
@@ -18,6 +19,7 @@ export default function AppointmentDetailPage() {
   const { id } = useParams();
   const { data: a, loading, error, refetch } = useFetch(() => api.get(`/appointments/${id}`), [id]);
   const actions = useAppointmentActions(refetch);
+  useEffect(() => { document.title = `Appointment #${id} · MediCare`; }, [id]);
 
   if (loading) return <PageLoader />;
   if (error) return <ErrorState message={error} onRetry={refetch} />;
@@ -34,6 +36,7 @@ export default function AppointmentDetailPage() {
       <Link to="/patient/appointments" className="mb-4 inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-800">
         <ArrowLeft className="size-4" /> My appointments
       </Link>
+      <h1 className="mb-3 text-2xl font-semibold tracking-tight text-slate-900">Appointment #{a.id}</h1>
 
       <Card className="p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -54,13 +57,13 @@ export default function AppointmentDetailPage() {
         <dl className="mt-5 divide-y divide-slate-100">
           {rows.map((r) => (
             <div key={r.label} className="flex gap-3 py-3 text-sm">
-              <r.icon className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden />
+              <r.icon className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden />
               <dt className="w-36 shrink-0 text-slate-500">{r.label}</dt>
               <dd className="font-medium text-slate-800">{r.value}</dd>
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-xs text-slate-400">Booked {timeAgo(a.createdAt)}</p>
+        <p className="mt-2 text-xs text-slate-500">Booked {timeAgo(a.createdAt)}</p>
 
         <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
           {a.prescriptionId && (

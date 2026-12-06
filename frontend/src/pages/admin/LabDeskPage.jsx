@@ -116,7 +116,7 @@ function Catalogue() {
           {data.map((t) => (
             <div key={t.id} className={`flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center ${t.isActive ? '' : 'bg-slate-50/70'}`}>
               <div className="min-w-0 flex-1">
-                <p className={`font-medium ${t.isActive ? 'text-slate-900' : 'text-slate-400'}`}>{t.name}</p>
+                <p className={`font-medium ${t.isActive ? 'text-slate-900' : 'text-slate-500'}`}>{t.name}</p>
                 <p className="truncate text-sm text-slate-500">{t.description}</p>
               </div>
               <div className="flex items-center gap-3">

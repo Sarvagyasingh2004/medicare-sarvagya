@@ -144,7 +144,7 @@ export default function DoctorDashboard() {
                         <span className="font-medium text-slate-800">{rx.patient.name}</span>
                         <span className="block truncate text-xs text-slate-500">{rx.medicineNames}</span>
                       </span>
-                      <ChevronRight className="size-4 text-slate-400" />
+                      <ChevronRight className="size-4 text-slate-500" />
                     </Link>
                   </li>
                 ))}

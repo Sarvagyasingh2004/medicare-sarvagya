@@ -25,7 +25,7 @@ export default function DoctorCard({ doctor: d, basePath = '/patient' }) {
       <div className="mt-4 grid grid-cols-3 gap-2 rounded-lg bg-slate-50 p-3 text-center">
         <div>
           <p className="flex items-center justify-center gap-1 text-sm font-semibold text-slate-800">
-            <Briefcase className="size-3.5 text-slate-400" aria-hidden /> {d.experienceYears} yrs
+            <Briefcase className="size-3.5 text-slate-500" aria-hidden /> {d.experienceYears} yrs
           </p>
           <p className="text-[11px] text-slate-500">Experience</p>
         </div>
@@ -40,7 +40,7 @@ export default function DoctorCard({ doctor: d, basePath = '/patient' }) {
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-sm">
-        <Clock className="size-4 text-slate-400" aria-hidden />
+        <Clock className="size-4 text-slate-500" aria-hidden />
         {next ? (
           <>
             <span className="text-slate-500">Next available:</span>

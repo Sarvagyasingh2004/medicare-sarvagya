@@ -48,10 +48,10 @@ export default function PrescriptionList({ basePath, showPatient = true, showDoc
                 </div>
                 <div className="hidden text-right text-sm sm:block">
                   <p className="text-slate-700">{formatDate(rx.visitDate)}</p>
-                  <p className="text-xs text-slate-400">{rx.itemCount} medicine{rx.itemCount > 1 ? 's' : ''}</p>
+                  <p className="text-xs text-slate-500">{rx.itemCount} medicine{rx.itemCount > 1 ? 's' : ''}</p>
                 </div>
                 {rx.hasOrder && <Badge tone="green">Ordered</Badge>}
-                <ChevronRight className="size-4 shrink-0 text-slate-400" aria-hidden />
+                <ChevronRight className="size-4 shrink-0 text-slate-500" aria-hidden />
               </Link>
             ))}
           </Card>

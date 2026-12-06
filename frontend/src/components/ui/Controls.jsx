@@ -55,7 +55,7 @@ export function Tabs({ tabs, value, onChange }) {
           }`}
         >
           {t.label}
-          {t.count !== undefined && <span className="ml-1.5 text-xs text-slate-400">{t.count}</span>}
+          {t.count !== undefined && <span className="ml-1.5 text-xs text-slate-500">{t.count}</span>}
         </button>
       ))}
     </div>
@@ -80,19 +80,19 @@ export function SearchInput({ value = '', onSearch, placeholder = 'Search...', d
 
   return (
     <div className={`relative ${className}`}>
-      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" aria-hidden />
       <input
         type="search"
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-9 text-sm placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 [&::-webkit-search-cancel-button]:hidden"
+        className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-9 text-sm placeholder:text-slate-500 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20 [&::-webkit-search-cancel-button]:hidden"
       />
       {text && (
         <button
           onClick={() => { setText(''); onSearch(''); }}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-600"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-600"
           aria-label="Clear search"
         >
           <X className="size-4" />

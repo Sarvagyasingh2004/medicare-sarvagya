@@ -100,7 +100,7 @@ export default function LabBookingList({
                       )}
                       {b.prescriptionId && <span className="inline-flex items-center gap-1"><FileText className="size-3.5" aria-hidden />Rx #{b.prescriptionId}</span>}
                     </p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       Booking #{b.id} · {b.status === 'REPORT_READY' ? `report ready ${timeAgo(b.updatedAt)}` : `results in ~${b.test.turnaroundHours} h after sample`}
                     </p>
                   </div>

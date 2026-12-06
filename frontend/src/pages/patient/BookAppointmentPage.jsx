@@ -16,7 +16,7 @@ import { Alert, Avatar, Badge, Button, Card, CardHeader, ErrorState, PageLoader,
 function Steps({ current }) {
   const steps = ['Doctor', 'Date', 'Time', 'Reason', 'Confirm'];
   return (
-    <ol className="mb-6 flex items-center gap-2 overflow-x-auto text-xs font-medium sm:text-sm">
+    <ol className="mb-6 flex items-center gap-2 overflow-x-auto text-xs font-medium sm:text-sm" tabIndex={0} aria-label="Booking steps">
       {steps.map((s, i) => {
         const done = i < current;
         const active = i === current;
@@ -27,7 +27,7 @@ function Steps({ current }) {
             }`}>
               {done ? <Check className="size-3.5" /> : i + 1}
             </span>
-            <span className={active || done ? 'text-slate-800' : 'text-slate-400'}>{s}</span>
+            <span className={active || done ? 'text-slate-800' : 'text-slate-500'}>{s}</span>
             {i < steps.length - 1 && <span className="h-px w-6 bg-slate-300 sm:w-10" />}
           </li>
         );
@@ -89,9 +89,9 @@ export default function BookAppointmentPage() {
           <p className="mt-1 text-slate-500">Your appointment ID is</p>
           <p className="mt-1 text-3xl font-bold tracking-tight text-brand-700">#{booked.id}</p>
           <div className="mt-6 space-y-2 rounded-xl bg-slate-50 p-4 text-left text-sm">
-            <p className="flex items-center gap-2"><Stethoscope className="size-4 text-slate-400" /> {booked.doctor.name} · {booked.doctor.specialization}</p>
-            <p className="flex items-center gap-2"><CalendarClock className="size-4 text-slate-400" /> {formatDate(booked.date, 'EEEE, d MMMM yyyy')} at {formatTime(booked.slotTime)}</p>
-            <p className="flex items-center gap-2"><IndianRupee className="size-4 text-slate-400" /> Consultation fee {formatCurrency(booked.consultationFee)} (pay at the clinic)</p>
+            <p className="flex items-center gap-2"><Stethoscope className="size-4 text-slate-500" /> {booked.doctor.name} · {booked.doctor.specialization}</p>
+            <p className="flex items-center gap-2"><CalendarClock className="size-4 text-slate-500" /> {formatDate(booked.date, 'EEEE, d MMMM yyyy')} at {formatTime(booked.slotTime)}</p>
+            <p className="flex items-center gap-2"><IndianRupee className="size-4 text-slate-500" /> Consultation fee {formatCurrency(booked.consultationFee)} (pay at the clinic)</p>
           </div>
           <div className="mt-6 flex flex-col gap-2 sm:flex-row">
             <Button variant="secondary" className="flex-1" onClick={() => navigate('/patient')}>Back to dashboard</Button>

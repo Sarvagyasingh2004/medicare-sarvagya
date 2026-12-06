@@ -96,7 +96,7 @@ export default function DoctorsPage({ basePath = '/patient' }) {
               }`}
             >
               {s.name || 'All'}
-              {s.doctorCount !== null && <span className={`ml-1.5 text-xs ${active ? 'text-brand-100' : 'text-slate-400'}`}>{s.doctorCount}</span>}
+              {s.doctorCount !== null && <span className={`ml-1.5 text-xs ${active ? 'text-brand-100' : 'text-slate-500'}`}>{s.doctorCount}</span>}
             </button>
           );
         })}

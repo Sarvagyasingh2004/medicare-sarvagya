@@ -59,7 +59,7 @@ export default function AppLayout() {
               <p className="truncate text-sm font-medium text-slate-800">{user.name}</p>
               <p className="truncate text-xs text-slate-500">{user.email}</p>
             </div>
-            <UserCog className="size-4 text-slate-400" aria-hidden />
+            <UserCog className="size-4 text-slate-500" aria-hidden />
           </NavLink>
           <button
             onClick={handleLogout}
@@ -111,7 +111,7 @@ export default function AppLayout() {
       )}
 
       {/* ---------- Page content ---------- */}
-      <main className="lg:pl-64 print:pl-0">
+      <main className="min-w-0 lg:pl-64 print:pl-0">
         <div className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-10">
           {/* While a lazy page's code downloads, keep the layout and show a spinner */}
           <Suspense fallback={<PageLoader />}>

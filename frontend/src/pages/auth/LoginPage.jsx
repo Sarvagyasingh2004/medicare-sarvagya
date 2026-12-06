@@ -74,7 +74,7 @@ export default function LoginPage() {
         <Logo light />
         <div className="relative mt-auto mb-10 max-w-lg">
           <h1 className="text-4xl font-semibold leading-tight tracking-tight">Care, coordinated.</h1>
-          <p className="mt-3 text-brand-100">
+          <p className="mt-3 text-brand-50">
             One system for patients, doctors, pharmacy and administration: from booking a slot to picking up medicines.
           </p>
         </div>
@@ -93,7 +93,7 @@ export default function LoginPage() {
               >
                 <r.icon className={`size-6 ${active ? 'text-brand-700' : 'text-brand-100'}`} aria-hidden />
                 <p className="mt-3 font-semibold">{r.label}</p>
-                <p className={`mt-1 text-xs leading-relaxed ${active ? 'text-slate-500' : 'text-brand-100/80'}`}>{r.text}</p>
+                <p className={`mt-1 text-xs leading-relaxed ${active ? 'text-slate-500' : 'text-brand-50'}`}>{r.text}</p>
               </button>
             );
           })}
@@ -140,7 +140,7 @@ export default function LoginPage() {
             <div className="flex justify-end">
               <button
                 type="button"
-                className="text-sm font-medium text-brand-700 hover:underline"
+                className="min-h-6 py-0.5 text-sm font-medium text-brand-700 hover:underline"
                 onClick={() => toast('Please contact the hospital admin to reset your password.', { icon: '🔑' })}
               >
                 Forgot password?
@@ -168,7 +168,7 @@ export default function LoginPage() {
                     className="flex w-full items-center justify-between gap-3 py-2 text-left text-sm hover:text-brand-700"
                   >
                     <span className="flex items-center gap-2">
-                      {r.key === role ? <CheckCircle2 className="size-4 text-brand-600" /> : <r.icon className="size-4 text-slate-400" />}
+                      {r.key === role ? <CheckCircle2 className="size-4 text-brand-600" /> : <r.icon className="size-4 text-slate-500" />}
                       <span className="font-medium">{r.label}</span>
                     </span>
                     <span className="truncate font-mono text-xs text-slate-500">{r.email} / {r.password}</span>

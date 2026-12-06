@@ -93,7 +93,7 @@ export default function DoctorProfilePage({ basePath = '/patient' }) {
             <div className="space-y-4 p-5 text-sm">
               <p className="leading-relaxed text-slate-700">{doctor.bio || 'No bio added yet.'}</p>
               <p className="flex items-start gap-2 text-slate-600">
-                <GraduationCap className="mt-0.5 size-4 shrink-0 text-slate-400" aria-hidden />
+                <GraduationCap className="mt-0.5 size-4 shrink-0 text-slate-500" aria-hidden />
                 {doctor.qualifications}
               </p>
             </div>
@@ -113,7 +113,7 @@ export default function DoctorProfilePage({ basePath = '/patient' }) {
                           <Avatar name={r.patientName} size="sm" />
                           <span className="text-sm font-medium text-slate-800">{r.patientName}</span>
                         </div>
-                        <span className="text-xs text-slate-400">{timeAgo(r.createdAt)}</span>
+                        <span className="text-xs text-slate-500">{timeAgo(r.createdAt)}</span>
                       </div>
                       <div className="mt-2"><StarRating value={r.rating} /></div>
                       {r.comment && <p className="mt-1.5 text-sm text-slate-600">{r.comment}</p>}
@@ -135,14 +135,14 @@ export default function DoctorProfilePage({ basePath = '/patient' }) {
           <CardHeader title="Timings" />
           <div className="space-y-4 p-5 text-sm">
             <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 size-4 text-slate-400" aria-hidden />
+              <Clock className="mt-0.5 size-4 text-slate-500" aria-hidden />
               <div>
                 <p className="font-medium text-slate-800">{formatTime(t.startTime)} - {formatTime(t.endTime)}</p>
                 <p className="text-slate-500">{t.slotDurationMinutes}-minute appointments</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <CalendarX2 className="mt-0.5 size-4 text-slate-400" aria-hidden />
+              <CalendarX2 className="mt-0.5 size-4 text-slate-500" aria-hidden />
               <p className="text-slate-700">{t.weeklyOffDay ? `Closed on ${t.weeklyOffDay}s` : 'Open all 7 days'}</p>
             </div>
             <div className="rounded-lg bg-emerald-50 p-3">

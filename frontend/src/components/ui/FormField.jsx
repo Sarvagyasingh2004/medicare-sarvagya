@@ -4,7 +4,7 @@ import { forwardRef, useId, useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
 const base =
-  'block w-full rounded-lg border bg-white px-3 text-sm text-slate-800 placeholder:text-slate-400 ' +
+  'block w-full rounded-lg border bg-white px-3 text-sm text-slate-800 placeholder:text-slate-500 ' +
   'transition-colors focus:outline-none focus:ring-2 disabled:bg-slate-100 disabled:text-slate-500';
 const ok = 'border-slate-300 focus:border-brand-600 focus:ring-brand-600/20';
 const bad = 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20';
@@ -32,7 +32,7 @@ export const Input = forwardRef(function Input({ label, error, hint, required, i
   return (
     <Field id={id} label={label} error={error} hint={hint} required={required}>
       <div className="relative">
-        {Icon && <Icon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />}
+        {Icon && <Icon className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" aria-hidden />}
         <input
           ref={ref}
           id={id}
@@ -63,7 +63,7 @@ export const PasswordInput = forwardRef(function PasswordInput({ label, error, h
         <button
           type="button"
           onClick={() => setShow((s) => !s)}
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-600"
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-600"
           aria-label={show ? 'Hide password' : 'Show password'}
         >
           {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}

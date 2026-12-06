@@ -73,17 +73,17 @@ export default function DoctorsAdminPage() {
                       {!d.isActive && <Badge className="ml-2" tone="gray">Account off</Badge>}
                     </p>
                     <p className="text-sm text-slate-500">{d.specialization} · {d.experienceYears} yrs · <Star className="inline size-3.5 fill-amber-400 text-amber-400" aria-hidden /> {d.rating.toFixed(1)}</p>
-                    <p className="truncate text-xs text-slate-400">{d.email} · {d.phone}</p>
+                    <p className="truncate text-xs text-slate-500">{d.email} · {d.phone}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4 text-sm lg:w-96">
-                  <div><p className="text-xs text-slate-400">Fee</p><p className="font-medium text-slate-800">{formatCurrency(d.consultationFee)}</p></div>
+                  <div><p className="text-xs text-slate-500">Fee</p><p className="font-medium text-slate-800">{formatCurrency(d.consultationFee)}</p></div>
                   <div>
-                    <p className="text-xs text-slate-400">Hours</p>
+                    <p className="text-xs text-slate-500">Hours</p>
                     <p className="flex items-center gap-1 whitespace-nowrap text-slate-700"><Clock className="size-3.5" aria-hidden />{formatTime(d.startTime)}-{formatTime(d.endTime)}</p>
-                    <p className="text-xs text-slate-400">{d.slotDurationMinutes} min{d.weeklyOffDay ? ` · off ${d.weeklyOffDay.slice(0, 3)}` : ''}</p>
+                    <p className="text-xs text-slate-500">{d.slotDurationMinutes} min{d.weeklyOffDay ? ` · off ${d.weeklyOffDay.slice(0, 3)}` : ''}</p>
                   </div>
-                  <div><p className="text-xs text-slate-400">Visits</p><p className="text-slate-700">{d.upcomingAppointments} upcoming</p><p className="text-xs text-slate-400">{d.completedAppointments} completed</p></div>
+                  <div><p className="text-xs text-slate-500">Visits</p><p className="text-slate-700">{d.upcomingAppointments} upcoming</p><p className="text-xs text-slate-500">{d.completedAppointments} completed</p></div>
                 </div>
                 <div className="flex items-center gap-2 lg:justify-end">
                   <button

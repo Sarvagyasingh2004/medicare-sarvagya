@@ -61,7 +61,7 @@ export default function MedicineSearch({ onPick, excludeIds = [] }) {
 
   return (
     <div className="relative" ref={boxRef}>
-      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
+      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500" aria-hidden />
       <input
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -89,7 +89,7 @@ export default function MedicineSearch({ onPick, excludeIds = [] }) {
               className={`flex cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-sm ${i === active ? 'bg-brand-50' : ''}`}
             >
               <span className="flex items-center gap-2">
-                <Pill className="size-4 text-slate-400" aria-hidden />
+                <Pill className="size-4 text-slate-500" aria-hidden />
                 <span>
                   <span className="font-medium text-slate-800">{m.name}</span>
                   <span className="ml-2 text-xs text-slate-500">{m.category} · {formatCurrency(m.price)}</span>

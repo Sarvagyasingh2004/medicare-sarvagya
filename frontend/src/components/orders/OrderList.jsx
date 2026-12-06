@@ -51,17 +51,17 @@ export default function OrderList({ basePath, showPatient = false, initialStatus
                     <p className="font-medium text-slate-900">
                       Order #{o.id}
                       {showPatient && <span className="font-normal text-slate-500"> · {o.patient.name}</span>}
-                      {o.prescriptionId && <span className="font-normal text-slate-400"> · Rx #{o.prescriptionId}</span>}
+                      {o.prescriptionId && <span className="font-normal text-slate-500"> · Rx #{o.prescriptionId}</span>}
                     </p>
                     <p className="truncate text-sm text-slate-500">{o.summary}</p>
-                    <p className="text-xs text-slate-400">{timeAgo(o.createdAt)}</p>
+                    <p className="text-xs text-slate-500">{timeAgo(o.createdAt)}</p>
                   </div>
                 </Link>
                 <div className="flex items-center gap-3 sm:justify-end">
                   <p className="font-semibold text-slate-800">{formatCurrency(o.totalAmount)}</p>
                   <StatusBadge status={o.status} />
                   {renderActions?.(o, refetch)}
-                  <ChevronRight className="hidden size-4 text-slate-400 sm:block" aria-hidden />
+                  <ChevronRight className="hidden size-4 text-slate-500 sm:block" aria-hidden />
                 </div>
               </div>
             ))}

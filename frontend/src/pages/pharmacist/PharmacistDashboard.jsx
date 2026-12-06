@@ -155,11 +155,11 @@ export default function PharmacistDashboard() {
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium text-slate-800">
                       Order #{o.id} <span className="font-normal text-slate-500">· {o.patient.name}</span>
-                      {o.prescriptionId && <span className="font-normal text-slate-400"> · Rx #{o.prescriptionId}</span>}
+                      {o.prescriptionId && <span className="font-normal text-slate-500"> · Rx #{o.prescriptionId}</span>}
                     </p>
                     <p className="truncate text-xs text-slate-500">{o.summary} · {timeAgo(o.createdAt)}</p>
                   </div>
-                  <ChevronRight className="hidden size-4 text-slate-400 sm:block" aria-hidden />
+                  <ChevronRight className="hidden size-4 text-slate-500 sm:block" aria-hidden />
                 </Link>
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-semibold text-slate-800">{formatCurrency(o.totalAmount)}</span>

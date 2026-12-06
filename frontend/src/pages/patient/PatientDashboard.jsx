@@ -35,7 +35,7 @@ function NotificationBell({ notifications }) {
       <button
         onClick={() => setOpen((o) => !o)}
         className="relative inline-flex size-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-slate-50"
-        aria-label={`Notifications (${notifications.count})`}
+        aria-label={`${notifications.count} new notifications`}
         aria-expanded={open}
       >
         <Bell className="size-5" />
@@ -179,7 +179,7 @@ export default function PatientDashboard() {
         ) : data.recentVisits.length === 0 ? (
           <div className="p-5"><EmptyState title="No visits yet" message="Your past consultations will appear here." /></div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Recent visits">
             <table className="w-full text-sm">
               <thead className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                 <tr>
@@ -200,7 +200,7 @@ export default function PatientDashboard() {
                     </td>
                     <td className="hidden max-w-xs truncate px-5 py-3 text-slate-600 md:table-cell">{v.reason}</td>
                     <td className="px-5 py-3"><StatusBadge status={v.displayStatus} /></td>
-                    <td className="px-5 py-3 text-right"><ChevronRight className="inline size-4 text-slate-400" aria-hidden /></td>
+                    <td className="px-5 py-3 text-right"><ChevronRight className="inline size-4 text-slate-500" aria-hidden /></td>
                   </tr>
                 ))}
               </tbody>
