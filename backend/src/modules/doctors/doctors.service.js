@@ -5,18 +5,12 @@ import { escapeLike } from '../../utils/sql.js';
 import { getPagination, buildMeta } from '../../utils/pagination.js';
 import { MAX_BOOKING_DAYS_AHEAD, NEXT_SLOT_SEARCH_DAYS, WEEKDAYS } from '../../config/constants.js';
 
-// "Next free slot" for doctor d: walk the next N days, take the first slot
-// that is neither booked nor in the past. Uses the doctor_day_slots() SQL
-// function from schema.sql, so the rules live in exactly one place.
+// "Next free slot" for doctor d within the next N days: the
+// doctor_next_free_slot() SQL function (schema.sql) walks day by day and stops
+// at the first free slot. It is built on doctor_day_slots(), so the slot rules
+// live in exactly one place.
 const NEXT_SLOT_JOIN = `
-  LEFT JOIN LATERAL (
-    SELECT g.day::DATE AS slot_date, s.slot_time
-      FROM generate_series(CURRENT_DATE, CURRENT_DATE + ${NEXT_SLOT_SEARCH_DAYS}, INTERVAL '1 day') AS g(day)
-     CROSS JOIN LATERAL doctor_day_slots(d.id, g.day::DATE) AS s
-     WHERE NOT s.is_booked AND NOT s.is_past
-     ORDER BY 1, 2
-     LIMIT 1
-  ) ns ON TRUE`;
+  LEFT JOIN LATERAL doctor_next_free_slot(d.id, ${NEXT_SLOT_SEARCH_DAYS}) ns ON TRUE`;
 
 // ORDER BY options. Only these exact strings can reach the SQL (whitelist).
 const SORTS = {
