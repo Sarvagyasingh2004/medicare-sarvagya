@@ -24,6 +24,9 @@ import PatientLabPage from './pages/patient/LabPage';
 import DoctorLabPage from './pages/doctor/DoctorLabPage';
 import LabDeskPage from './pages/admin/LabDeskPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import DoctorsAdminPage from './pages/admin/DoctorsAdminPage';
+import { PatientsAdminPage, PatientDetailAdminPage } from './pages/admin/PatientsAdminPage';
+import UsersPage from './pages/admin/UsersPage';
 import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
 import MedicinesPage from './pages/pharmacist/MedicinesPage';
 import AlertsPage from './pages/pharmacist/AlertsPage';
@@ -80,6 +83,10 @@ export default function App() {
           </Route>
           <Route element={<ProtectedRoute roles={['ADMIN']} />}>
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/doctors" element={<DoctorsAdminPage />} />
+            <Route path="/admin/patients" element={<PatientsAdminPage />} />
+            <Route path="/admin/patients/:id" element={<PatientDetailAdminPage />} />
+            <Route path="/admin/users" element={<UsersPage />} />
             <Route path="/admin/lab" element={<LabDeskPage />} />
           </Route>
         </Route>

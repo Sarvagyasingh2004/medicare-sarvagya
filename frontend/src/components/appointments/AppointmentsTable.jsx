@@ -10,8 +10,10 @@ import {
   Card, EmptyState, ErrorState, Input, Pagination, SearchInput, Select, Skeleton, StatusBadge, Tabs,
 } from '../ui';
 
-export default function AppointmentsTable({ showDoctor = true, showPatient = true, renderActions, extraParams = {} }) {
-  const [scope, setScope] = useState('upcoming');
+export default function AppointmentsTable({
+  showDoctor = true, showPatient = true, renderActions, extraParams = {}, initialScope = 'upcoming',
+}) {
+  const [scope, setScope] = useState(initialScope);
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
   const [date, setDate] = useState('');
