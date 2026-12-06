@@ -1,5 +1,5 @@
 // Everything that depends on the user's role, in one place.
-import { LayoutDashboard, Stethoscope, CalendarDays, ListOrdered, ClipboardList, Pill, ShoppingBag, AlertTriangle, FlaskConical, Users, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, Stethoscope, CalendarDays, ListOrdered, ClipboardList, Pill, ShoppingBag, AlertTriangle, FlaskConical, Users, ShieldCheck, FileDown } from 'lucide-react';
 
 // Where each role lands after login
 export const ROLE_HOME = {
@@ -44,9 +44,14 @@ export const NAV_ITEMS = {
   ],
   ADMIN: [
     { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true, mobile: true },
+    { to: '/admin/appointments', label: 'Appointments', icon: CalendarDays, mobile: true },
     { to: '/admin/doctors', label: 'Doctors', icon: Stethoscope, mobile: true },
     { to: '/admin/patients', label: 'Patients', icon: Users, mobile: true },
+    { to: '/admin/medicines', label: 'Medicines', icon: Pill },
+    { to: '/admin/orders', label: 'Pharmacy Orders', icon: ShoppingBag },
+    { to: '/admin/prescriptions', label: 'Prescriptions', icon: ClipboardList },
     { to: '/admin/lab', label: 'Lab', icon: FlaskConical, mobile: true },
+    { to: '/admin/reports', label: 'Reports', icon: FileDown },
     { to: '/admin/users', label: 'Users & Access', icon: ShieldCheck },
   ],
 };

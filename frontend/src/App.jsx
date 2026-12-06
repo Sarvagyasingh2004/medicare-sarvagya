@@ -27,6 +27,8 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import DoctorsAdminPage from './pages/admin/DoctorsAdminPage';
 import { PatientsAdminPage, PatientDetailAdminPage } from './pages/admin/PatientsAdminPage';
 import UsersPage from './pages/admin/UsersPage';
+import { AdminAppointmentsPage, AdminOrdersPage, AdminPrescriptionsPage } from './pages/admin/AdminRecordsPages';
+import ReportsPage from './pages/admin/ReportsPage';
 import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
 import MedicinesPage from './pages/pharmacist/MedicinesPage';
 import AlertsPage from './pages/pharmacist/AlertsPage';
@@ -87,6 +89,13 @@ export default function App() {
             <Route path="/admin/patients" element={<PatientsAdminPage />} />
             <Route path="/admin/patients/:id" element={<PatientDetailAdminPage />} />
             <Route path="/admin/users" element={<UsersPage />} />
+            <Route path="/admin/appointments" element={<AdminAppointmentsPage />} />
+            <Route path="/admin/medicines" element={<MedicinesPage />} />
+            <Route path="/admin/orders" element={<AdminOrdersPage />} />
+            <Route path="/admin/orders/:id" element={<OrderDetailPage />} />
+            <Route path="/admin/prescriptions" element={<AdminPrescriptionsPage />} />
+            <Route path="/admin/prescriptions/:id" element={<PrescriptionDetailPage />} />
+            <Route path="/admin/reports" element={<ReportsPage />} />
             <Route path="/admin/lab" element={<LabDeskPage />} />
           </Route>
         </Route>
