@@ -47,6 +47,7 @@ export default function AdminDashboard() {
   return (
     <>
       <PageHeader
+        docTitle="Dashboard"
         title={`${greeting()}, ${displayName(user.name, user.role)}`}
         subtitle={`${formatDate(new Date(), 'EEEE, d MMMM yyyy')} · Hospital overview`}
         actions={<Button variant="secondary" icon={Download} onClick={() => navigate('/admin/reports')}>Export reports</Button>}

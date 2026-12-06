@@ -1,6 +1,6 @@
 // Patient self-registration. Doctors, pharmacists and admins are created by
 // the hospital admin (task rule) - so there is no role picker here.
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -28,6 +28,7 @@ const schema = z
   });
 
 export default function RegisterPage() {
+  useEffect(() => { document.title = 'Create account · MediCare'; }, []);
   const { register: registerUser } = useAuth();
   const navigate = useNavigate();
   const [serverError, setServerError] = useState('');

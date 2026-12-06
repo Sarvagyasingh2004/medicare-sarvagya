@@ -1,13 +1,13 @@
 // The frame around every logged-in page:
 //   desktop (lg+): sidebar on the left
 //   phone/tablet : top bar + bottom navigation (like a mobile app)
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
-import { LogOut, Menu, X } from 'lucide-react';
+import { LogOut, Menu, X, UserCog } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import { NAV_ITEMS, ROLE_LABEL } from '../../config/roles';
-import { Avatar, Badge } from '../ui';
+import { Avatar, Badge, PageLoader } from '../ui';
 import Logo from './Logo';
 
 export default function AppLayout() {
@@ -49,13 +49,18 @@ export default function AppLayout() {
           ))}
         </nav>
         <div className="border-t border-slate-100 p-3">
-          <div className="flex items-center gap-3 rounded-lg px-2 py-2">
+          <NavLink
+            to="/profile"
+            title="My profile & password"
+            className={({ isActive }) => `flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-slate-50 ${isActive ? 'bg-brand-50' : ''}`}
+          >
             <Avatar name={user.name} size="sm" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-slate-800">{user.name}</p>
               <p className="truncate text-xs text-slate-500">{user.email}</p>
             </div>
-          </div>
+            <UserCog className="size-4 text-slate-400" aria-hidden />
+          </NavLink>
           <button
             onClick={handleLogout}
             className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-rose-50 hover:text-rose-700"
@@ -79,13 +84,14 @@ export default function AppLayout() {
       {/* ---------- Mobile "More" menu: every page + logout ---------- */}
       {menuOpen && (
         <div className="no-print fixed inset-x-0 top-14 z-20 border-b border-slate-200 bg-white px-3 pb-3 shadow-lg lg:hidden">
-          <div className="flex items-center gap-3 border-b border-slate-100 px-2 py-3">
+          <NavLink to="/profile" className="flex items-center gap-3 border-b border-slate-100 px-2 py-3">
             <Avatar name={user.name} size="sm" />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-slate-800">{user.name}</p>
               <p className="truncate text-xs text-slate-500">{user.email}</p>
             </div>
-          </div>
+            <span className="flex items-center gap-1 text-xs font-medium text-brand-700"><UserCog className="size-4" aria-hidden /> Profile</span>
+          </NavLink>
           <nav className="mt-2 grid grid-cols-2 gap-1" aria-label="All pages">
             {items.map(({ to, label, icon: Icon, end }) => (
               <NavLink
@@ -107,7 +113,10 @@ export default function AppLayout() {
       {/* ---------- Page content ---------- */}
       <main className="lg:pl-64 print:pl-0">
         <div className="mx-auto max-w-7xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-10">
-          <Outlet />
+          {/* While a lazy page's code downloads, keep the layout and show a spinner */}
+          <Suspense fallback={<PageLoader />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
 

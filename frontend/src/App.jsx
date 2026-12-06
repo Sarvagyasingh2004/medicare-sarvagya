@@ -1,38 +1,53 @@
 // All the app's pages and who can open them.
+//
+// Pages are lazy-loaded: each page's code is downloaded only when someone
+// opens it (a patient never downloads the admin screens). Login, register
+// and 404 load immediately because they are small and usually seen first.
+import { lazy } from 'react';
 import { Route, Routes } from 'react-router';
 import { ProtectedRoute, PublicOnlyRoute, RoleRedirect } from './routes/guards';
 import AppLayout from './components/layout/AppLayout';
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
-import PatientDashboard from './pages/patient/PatientDashboard';
-import DoctorsPage from './pages/patient/DoctorsPage';
-import DoctorProfilePage from './pages/patient/DoctorProfilePage';
-import BookAppointmentPage from './pages/patient/BookAppointmentPage';
-import AppointmentsPage from './pages/patient/AppointmentsPage';
-import AppointmentDetailPage from './pages/patient/AppointmentDetailPage';
-import DoctorDashboard from './pages/doctor/DoctorDashboard';
-import QueuePage from './pages/doctor/QueuePage';
-import PrescriptionFormPage from './pages/doctor/PrescriptionFormPage';
-import { DoctorAppointmentsPage, DoctorPrescriptionsPage } from './pages/doctor/DoctorListsPages';
-import PrescriptionDetailPage from './pages/shared/PrescriptionDetailPage';
-import OrderDetailPage from './pages/shared/OrderDetailPage';
-import PharmacyPage from './pages/patient/PharmacyPage';
-import CheckoutPage from './pages/patient/CheckoutPage';
-import { PatientOrdersPage, PatientPrescriptionsPage } from './pages/patient/PatientListsPages';
-import PatientLabPage from './pages/patient/LabPage';
-import DoctorLabPage from './pages/doctor/DoctorLabPage';
-import LabDeskPage from './pages/admin/LabDeskPage';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import DoctorsAdminPage from './pages/admin/DoctorsAdminPage';
-import { PatientsAdminPage, PatientDetailAdminPage } from './pages/admin/PatientsAdminPage';
-import UsersPage from './pages/admin/UsersPage';
-import { AdminAppointmentsPage, AdminOrdersPage, AdminPrescriptionsPage } from './pages/admin/AdminRecordsPages';
-import ReportsPage from './pages/admin/ReportsPage';
-import PharmacistDashboard from './pages/pharmacist/PharmacistDashboard';
-import MedicinesPage from './pages/pharmacist/MedicinesPage';
-import AlertsPage from './pages/pharmacist/AlertsPage';
-import { PharmacistOrdersPage, PharmacistPrescriptionsPage } from './pages/pharmacist/PharmacistListsPages';
+// lazy() wants a module with a default export; this also handles named exports.
+const page = (load, name = 'default') => lazy(() => load().then((m) => ({ default: m[name] })));
+
+const PatientDashboard = page(() => import('./pages/patient/PatientDashboard'));
+const DoctorsPage = page(() => import('./pages/patient/DoctorsPage'));
+const DoctorProfilePage = page(() => import('./pages/patient/DoctorProfilePage'));
+const BookAppointmentPage = page(() => import('./pages/patient/BookAppointmentPage'));
+const AppointmentsPage = page(() => import('./pages/patient/AppointmentsPage'));
+const AppointmentDetailPage = page(() => import('./pages/patient/AppointmentDetailPage'));
+const DoctorDashboard = page(() => import('./pages/doctor/DoctorDashboard'));
+const QueuePage = page(() => import('./pages/doctor/QueuePage'));
+const PrescriptionFormPage = page(() => import('./pages/doctor/PrescriptionFormPage'));
+const DoctorAppointmentsPage = page(() => import('./pages/doctor/DoctorListsPages'), 'DoctorAppointmentsPage');
+const DoctorPrescriptionsPage = page(() => import('./pages/doctor/DoctorListsPages'), 'DoctorPrescriptionsPage');
+const PrescriptionDetailPage = page(() => import('./pages/shared/PrescriptionDetailPage'));
+const OrderDetailPage = page(() => import('./pages/shared/OrderDetailPage'));
+const PharmacyPage = page(() => import('./pages/patient/PharmacyPage'));
+const CheckoutPage = page(() => import('./pages/patient/CheckoutPage'));
+const PatientOrdersPage = page(() => import('./pages/patient/PatientListsPages'), 'PatientOrdersPage');
+const PatientPrescriptionsPage = page(() => import('./pages/patient/PatientListsPages'), 'PatientPrescriptionsPage');
+const PatientLabPage = page(() => import('./pages/patient/LabPage'));
+const DoctorLabPage = page(() => import('./pages/doctor/DoctorLabPage'));
+const LabDeskPage = page(() => import('./pages/admin/LabDeskPage'));
+const AdminDashboard = page(() => import('./pages/admin/AdminDashboard'));
+const DoctorsAdminPage = page(() => import('./pages/admin/DoctorsAdminPage'));
+const PatientsAdminPage = page(() => import('./pages/admin/PatientsAdminPage'), 'PatientsAdminPage');
+const PatientDetailAdminPage = page(() => import('./pages/admin/PatientsAdminPage'), 'PatientDetailAdminPage');
+const UsersPage = page(() => import('./pages/admin/UsersPage'));
+const AdminAppointmentsPage = page(() => import('./pages/admin/AdminRecordsPages'), 'AdminAppointmentsPage');
+const AdminOrdersPage = page(() => import('./pages/admin/AdminRecordsPages'), 'AdminOrdersPage');
+const AdminPrescriptionsPage = page(() => import('./pages/admin/AdminRecordsPages'), 'AdminPrescriptionsPage');
+const ReportsPage = page(() => import('./pages/admin/ReportsPage'));
+const PharmacistDashboard = page(() => import('./pages/pharmacist/PharmacistDashboard'));
+const MedicinesPage = page(() => import('./pages/pharmacist/MedicinesPage'));
+const AlertsPage = page(() => import('./pages/pharmacist/AlertsPage'));
+const PharmacistOrdersPage = page(() => import('./pages/pharmacist/PharmacistListsPages'), 'PharmacistOrdersPage');
+const PharmacistPrescriptionsPage = page(() => import('./pages/pharmacist/PharmacistListsPages'), 'PharmacistPrescriptionsPage');
+const ProfilePage = page(() => import('./pages/ProfilePage'));
 
 export default function App() {
   return (
@@ -49,6 +64,7 @@ export default function App() {
       {/* Logged in: everything inside the app layout */}
       <Route element={<ProtectedRoute />}>
         <Route element={<AppLayout />}>
+          <Route path="/profile" element={<ProfilePage />} />
           <Route element={<ProtectedRoute roles={['PATIENT']} />}>
             <Route path="/patient" element={<PatientDashboard />} />
             <Route path="/patient/doctors" element={<DoctorsPage />} />

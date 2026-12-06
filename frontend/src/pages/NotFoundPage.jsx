@@ -1,9 +1,11 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { Compass } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { ROLE_HOME } from '../config/roles';
 
 export default function NotFoundPage() {
+  useEffect(() => { document.title = 'Page not found · MediCare'; }, []);
   const { user } = useAuth();
   const home = user ? ROLE_HOME[user.role] : '/login';
   return (

@@ -1,4 +1,5 @@
 // Small display components: Card, Badge, StatusBadge, Avatar, StatCard, PageHeader.
+import { useEffect } from 'react';
 import { humanize, initials } from '../../utils/format';
 
 export function Card({ className = '', children, ...props }) {
@@ -89,7 +90,13 @@ export function StatCard({ label, value, icon: Icon, tone = 'teal', hint }) {
   );
 }
 
-export function PageHeader({ title, subtitle, actions }) {
+/** Page title + subtitle + buttons. Also sets the browser tab title
+ *  ("Lab tests · MediCare"); pass `docTitle` when the heading is a greeting. */
+export function PageHeader({ title, subtitle, actions, docTitle }) {
+  const tabTitle = docTitle ?? (typeof title === 'string' ? title : null);
+  useEffect(() => {
+    if (tabTitle) document.title = `${tabTitle} · MediCare`;
+  }, [tabTitle]);
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div>

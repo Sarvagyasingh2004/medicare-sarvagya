@@ -92,6 +92,7 @@ export default function PatientDashboard() {
   return (
     <>
       <PageHeader
+        docTitle="Dashboard"
         title={`${greeting()}, ${displayName(user.name, user.role)}`}
         subtitle="Your health at a glance."
         actions={

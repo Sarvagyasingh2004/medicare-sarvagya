@@ -71,6 +71,7 @@ export default function PharmacistDashboard() {
   return (
     <>
       <PageHeader
+        docTitle="Dashboard"
         title={`${greeting()}, ${displayName(user.name, user.role)}`}
         subtitle={`${formatDate(new Date(), 'EEEE, d MMMM yyyy')} · Hospital pharmacy`}
         actions={<Button icon={ShoppingBag} onClick={() => navigate('/pharmacy/orders')}>Orders to fulfil</Button>}

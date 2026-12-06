@@ -25,6 +25,7 @@ export default function DoctorDashboard() {
   return (
     <>
       <PageHeader
+        docTitle="Dashboard"
         title={`${greeting()}, ${displayName(user.name, user.role)}`}
         subtitle={`${formatDate(new Date(), 'EEEE, d MMMM yyyy')}`}
         actions={<Button icon={CalendarDays} onClick={() => navigate('/doctor/queue')}>Open today's queue</Button>}

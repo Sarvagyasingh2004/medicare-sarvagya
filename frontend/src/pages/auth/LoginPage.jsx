@@ -2,7 +2,7 @@
 // Left: role cards (pick one to fill in that role's demo account).
 // Right: email / password form. Below: demo accounts hint for reviewers.
 // The role you land on always comes from the backend (JWT), never from the card.
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -30,6 +30,7 @@ const schema = z.object({
 });
 
 export default function LoginPage() {
+  useEffect(() => { document.title = 'Log in · MediCare'; }, []);
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
