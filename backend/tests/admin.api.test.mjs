@@ -68,7 +68,8 @@ assert("date range: only today's appointments", ranged.raw.split('\r\n').length 
 check('unknown export', await call('GET', '/admin/export/passwords', A), 400);
 check('patient export', await call('GET', '/admin/export/orders', P), 403);
 // CSV injection protection
-await call('PATCH', '/admin/patients/2', A, { name: '=cmd|calc' }); // a malicious "name"
+check('formula in a name is rejected outright', await call('PATCH', '/admin/patients/2', A, { name: '=cmd|calc' }), 400);
+await call('PATCH', '/admin/patients/2', A, { allergies: '=cmd|calc' }); // a malicious text field that is exported
 const pcsv2 = (await call('GET', '/admin/export/patients', A)).raw;
 assert('formula-like cells are neutralised', pcsv2.includes("'=cmd|calc") && !/(^|,)=cmd/.test(pcsv2));
 done();

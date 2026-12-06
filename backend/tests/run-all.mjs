@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const API = process.env.API_URL || 'http://localhost:4000/api';
-const suites = ['appointments', 'medicines', 'prescriptions', 'orders', 'lab', 'reviews', 'dashboard', 'admin'];
+const suites = ['appointments', 'medicines', 'prescriptions', 'orders', 'lab', 'reviews', 'dashboard', 'admin', 'security'];
 
 try {
   await fetch(`${API}/health`);
