@@ -42,8 +42,9 @@ A full-stack web app for a hospital and its pharmacy. **Patients** find doctors 
 | Security | helmet, cors, express-rate-limit | 8.3 / 2.8 / 8.7 | Security headers, origin allow-list, rate limits |
 | Uploads | multer | 2.5 | Lab report upload (PDF/PNG/JPG, 5 MB) |
 | Database | **PostgreSQL** via `pg` (SQL-first, no ORM) | PostgreSQL 15+ (tested on 16 and 18), pg 8.23 | Partial unique indexes, CHECK constraints, row locks and SQL functions enforce the rules |
+| Run anywhere | Docker Compose (optional) | Postgres 16, Node 22, nginx 1.27 | `docker compose up --build` starts the database, API and web app |
 
-**No ORM, on purpose:** the important rules (no double booking, stock never negative) are enforced *inside* PostgreSQL with constraints, transactions and row locks. Plain SQL keeps those visible and easy to review.
+**No ORM, on purpose:** the brief allows any ORM (Prisma, Sequelize, TypeORM) and I chose the plain `pg` driver. The important rules (no double booking, stock never negative) are enforced *inside* PostgreSQL with partial unique indexes, `SELECT … FOR UPDATE` row locks, CHECK constraints and SQL functions, which ORMs hide or don't support well. Plain SQL keeps those visible and easy to review. Every query is parameterised (`$1, $2`), so user input never becomes SQL.
 
 ---
 
@@ -129,6 +130,24 @@ npm run dev            # open http://localhost:5173
 | Backend API | http://localhost:4000/api | `backend/.env` → `PORT` (4000, because macOS uses 5000 for AirPlay) |
 | PostgreSQL | localhost:5432, database `medicare` | `backend/.env` → `DATABASE_URL` |
 
+### Or: run everything with Docker (optional)
+
+If you have [Docker Desktop](https://www.docker.com/products/docker-desktop/), one command starts PostgreSQL, the API and the web app. No Node.js or PostgreSQL install is needed.
+
+```bash
+docker compose up --build
+```
+
+| What | URL |
+|---|---|
+| Web app | http://localhost:8080 |
+| API | http://localhost:4000/api/health |
+| PostgreSQL | localhost:5433 (user, password and database: `medicare`) |
+
+- The database is created from `schema.sql` + `seed.sql` on the first start, so the demo dates are relative to today. For fresh demo data later: `docker compose down -v && docker compose up --build`.
+- No secret is stored in the repo. If you don't set `JWT_SECRET` (in a `.env` next to `docker-compose.yml`), the API makes a random one at start-up, and logins reset when the container restarts.
+- Stop a locally running `npm run dev` API first, because both use port 4000.
+
 ### Useful scripts (in `backend/`)
 
 | Command | What it does |
@@ -136,7 +155,8 @@ npm run dev            # open http://localhost:5173
 | `npm run dev` | Start the API with auto-reload |
 | `npm run db:reset` | Recreate the schema and load demo data with dates relative to today |
 | `npm run db:dump` | Export the whole database to `database/medicare_dump.sql` |
-| `npm run test:api` | Run the 9 API test suites (319 checks) against the running API, then reset the demo data |
+| `npm run test:api` | Run the 9 API test suites (329 checks) against the running API, then reset the demo data |
+| `npm run demo:race` | Live race-condition demo: 30 patients book the same slot at once (exactly 1 wins), then 12 people buy the last 6 units of a medicine at once (exactly 6 sold, stock stops at 0). Undoes its own changes |
 
 ---
 
@@ -180,7 +200,7 @@ All rules are enforced on the **backend**; the UI only adds friendly messages. E
 |---|---|---|
 | R1 | No double booking of a slot | Partial unique index `(doctor_id, appointment_date, slot_time) WHERE status <> 'CANCELLED'` + service check → **409 "Slot already booked"**. 5 or 60 patients booking at the same instant → exactly 1 succeeds. |
 | R2 | No past date/time, weekly off or slot outside timings | Slots come from one SQL function `doctor_day_slots()` (working hours, slot length, weekly off, booked, past) → **400** with a clear reason |
-| R3 | Completed visits can't be cancelled/rescheduled; no two active visits at the same time | Status checks in the service + partial unique index on `(patient_id, date, time)` → **400/409** |
+| R3 | Completed visits can't be cancelled/rescheduled; no two active visits at the same time | Status checks in the service; a patient's visits may not **overlap** even across doctors with different slot lengths (10:00–10:30 blocks 10:20–10:40) + partial unique index on `(patient_id, date, time)` → **400/409** |
 | R4 | Stock never negative | Order runs in one transaction with `SELECT … FOR UPDATE` row locks + `CHECK (stock >= 0)` → **400 "Only X left in stock"**; nothing is saved if any line fails |
 | R5 | Prescription only for the doctor's own completed visit | Ownership check + composite foreign key `(appointment_id, doctor_id, patient_id)` → **403/404** |
 | R6 | Users see only their own data | Every query is scoped by the user id in the JWT → **403** on someone else's record; lists only ever return your own rows |
@@ -199,6 +219,7 @@ Validation everywhere (frontend **and** backend): required fields, email/phone/d
 |---|---|
 | **Two patients book the same slot at the same time** | The database's unique index lets exactly one insert succeed; the other gets *"Slot already booked, please pick another"* and the slot grid refreshes. Tested with 60 simultaneous requests. |
 | **Doctor deactivated after a booking** | Existing appointments stay. The doctor disappears from search and new bookings or reschedules are refused. The admin is told how many upcoming visits are affected. |
+| **Doctor's timings changed after bookings** | Changing hours, slot length or weekly off is refused (409) if any upcoming visit would no longer sit on the new slot grid. Otherwise a 10:30 visit could fall between new 20-minute slots 10:20 and 10:40, and both could be booked on top of it. The admin reschedules those visits first. |
 | **Deleting a medicine that is in a prescription** | Soft delete (`is_active = false`). Old prescriptions and orders keep showing it; it can't be prescribed or ordered any more and can be restored. A new medicine may reuse the name; restoring the old one then returns 409. |
 | **Account deactivation vs appointment history** | Accounts are deactivated, never deleted. All history stays; the user can't log in and their existing login stops working immediately. |
 | Ordering the last units at the same moment | Row locks: 40 simultaneous orders for 8 units → exactly 8 sold, stock 0, never negative |
@@ -206,6 +227,7 @@ Validation everywhere (frontend **and** backend): required fields, email/phone/d
 | Prescription edited after the patient ordered | Medicines are locked (notes can still be edited) so the order and the prescription always match |
 | Lab sample before the visit date | Refused. Reports can only be uploaded after the sample is collected; the status only moves forward. |
 | Times and "today" | Everything uses the hospital time zone (`APP_TIMEZONE=Asia/Kolkata`), so "past slot" is correct whatever the server's location |
+| Doctor marks a no-show too early | Refused until the slot time has started (the button is disabled with "Available from 12:00"). Marking *Complete* early is allowed, since a patient can arrive early |
 | Double-clicked "Save" / "Place order" | Buttons lock while saving; the backend also refuses a second prescription for the same visit (409) |
 
 ---
@@ -248,7 +270,7 @@ Validation everywhere (frontend **and** backend): required fields, email/phone/d
 cd backend && npm run test:api      # API must be running (npm run dev)
 ```
 
-**9 suites, 319 checks, all passing:** appointments · medicines · prescriptions · orders · lab · reviews · dashboard · admin · security. They cover every rule R1–R10, every role's access (401/403), race conditions (parallel bookings, orders and restocks), CSV export safety, uploads and session rules. The suite resets the demo data when it finishes, and it passes on any weekday and at any time of day.
+**9 suites, 329 checks, all passing:** appointments · medicines · prescriptions · orders · lab · reviews · dashboard · admin · security. They cover every rule R1–R10, every role's access (401/403), race conditions (parallel bookings, orders and restocks), CSV export safety, uploads and session rules. The suite resets the demo data when it finishes, and it passes on any weekday and at any time of day.
 
 Also checked with Playwright during development (scripts not part of the repo):
 
@@ -264,6 +286,7 @@ Also checked with Playwright during development (scripts not part of the repo):
 ```
 medicare-sarvagya/
 ├── README.md
+├── docker-compose.yml            Optional: Postgres + API + web with one command
 ├── frontend/                     React app (Vite)
 │   ├── src/
 │   │   ├── api/client.js         Axios instance: adds the JWT, handles 401
@@ -275,6 +298,7 @@ medicare-sarvagya/
 │   │   ├── hooks/useFetch.js     Loading / error / refetch for API calls
 │   │   └── utils/                Formatting, validation rules, secure file download
 │   ├── .env.example
+│   ├── Dockerfile + nginx.conf   Production build served by nginx
 │   └── vite.config.js            Code splitting + Content-Security-Policy for builds
 ├── backend/                      Node.js + Express REST API
 │   ├── src/
@@ -285,9 +309,10 @@ medicare-sarvagya/
 │   │   │                         orders, lab, reviews, dashboard, admin
 │   │   │                         (each: routes → controller → service + schemas)
 │   │   └── utils/                AppError, pagination, SQL helpers, CSV
-│   ├── scripts/                  db-reset.js, db-dump.js
+│   ├── scripts/                  db-reset.js, db-dump.js, race-demo.js
 │   ├── tests/                    9 API test suites (npm run test:api)
 │   ├── uploads/reports/          Lab reports (only the demo sample is committed)
+│   ├── Dockerfile                API image (runs as a non-root user)
 │   └── .env.example
 ├── database/
 │   ├── schema.sql                Tables, constraints, indexes, triggers, SQL functions
@@ -330,5 +355,5 @@ The script runs `pg_dump --no-owner --no-privileges --clean --if-exists`. It als
 - **Rate-limit counters live in memory:** they reset on restart and aren't shared between servers. Several instances would need Redis.
 - **Uploads on local disk:** fine for one server; production would use object storage (e.g. S3) behind the same authorised download endpoint.
 - **One hospital, one time zone** (`APP_TIMEZONE`).
-- **No Docker or CI yet:** next steps would be a `docker-compose.yml` (Postgres + API + web) and GitHub Actions running `npm run test:api`.
+- **No CI yet:** the next step would be GitHub Actions running `docker compose up` + `npm run test:api` on every push.
 - **Admin acts as lab staff:** a separate lab-technician role would be a small addition (the role check is one line per route).
