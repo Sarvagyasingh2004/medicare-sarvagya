@@ -9,7 +9,8 @@
     "start": "node src/server.js",
     "db:reset": "node scripts/db-reset.js",
     "db:dump": "node scripts/db-dump.js",
-    "test:api": "node tests/run-all.mjs"
+    "test:api": "node tests/run-all.mjs",
+    "demo:race": "node scripts/race-demo.js"
   },
   "engines": {
     "node": ">=20"
