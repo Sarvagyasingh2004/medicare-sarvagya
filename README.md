@@ -6,6 +6,15 @@ A full-stack web app for a hospital and its pharmacy. **Patients** find doctors 
 
 **The core flow, working end to end:** Priya searches *Cardiologist* → books Dr. Rao → Dr. Rao completes the visit and writes a prescription → Priya orders the medicines → **stock drops** → the **admin dashboard updates**.
 
+### 🎥 Demo videos
+
+| Video | What it shows |
+|---|---|
+| [**Part 1: full walkthrough**](https://www.loom.com/share/162954bd2651469181858995e85801d3) | Servers running → patient searches and books a slot → doctor completes the visit and writes a prescription → patient orders medicines and stock drops → admin dashboard updates |
+| [**Part 2: race condition and stock edge cases**](https://www.loom.com/share/0ca6c0dc53284b1e8280fc59b5157ba7) | Two patients book the same slot at the same time: only the first is confirmed, the other is asked to pick another slot. Checkout only bills what is in stock |
+
+Want to see the race under real load? With the API running, `npm run demo:race` (in `backend/`) fires 30 simultaneous bookings for one slot (exactly 1 wins) and 12 simultaneous orders for the last 6 units of a medicine (exactly 6 succeed, stock stops at 0).
+
 ---
 
 ## Contents
