@@ -117,20 +117,27 @@ async function assertSlotFree(doctor, date, slotTime, db = { query }) {
   if (slot.is_booked) throw AppError.conflict('Slot already booked, please pick another');
 }
 
-// R3 (S): the patient can't be in two places at once
-async function assertPatientFree(patientId, date, slotTime, excludeAppointmentId, db = { query }) {
+// R3 (S): the patient can't be in two places at once.
+// Doctors have different slot lengths (20 or 30 minutes), so this checks that
+// the two time ranges OVERLAP, not only that the start times are equal:
+// 10:00-10:30 with one doctor blocks 10:20-10:40 with another.
+async function assertPatientFree(patientId, date, slotTime, durationMinutes, excludeAppointmentId, db = { query }) {
   const { rows } = await db.query(
-    `SELECT du.name AS doctor_name
+    `SELECT du.name AS doctor_name, TO_CHAR(a.slot_time, 'HH24:MI') AS time
        FROM appointments a
        JOIN doctors d ON d.id = a.doctor_id
        JOIN users du  ON du.id = d.user_id
-      WHERE a.patient_id = $1 AND a.appointment_date = $2 AND a.slot_time = $3::TIME
+      WHERE a.patient_id = $1 AND a.appointment_date = $2::DATE
         AND a.status <> 'CANCELLED'
-        AND a.id <> COALESCE($4, 0)`,
-    [patientId, date, slotTime, excludeAppointmentId ?? null]
+        AND a.id <> COALESCE($5, 0)
+        AND a.appointment_date + a.slot_time < $2::DATE + $3::TIME + make_interval(mins => $4::INT)
+        AND $2::DATE + $3::TIME < a.appointment_date + a.slot_time + make_interval(mins => d.slot_duration_minutes)`,
+    [patientId, date, slotTime, durationMinutes, excludeAppointmentId ?? null]
   );
   if (rows[0]) {
-    throw AppError.conflict(`You already have an appointment at this time with ${rows[0].doctor_name}`);
+    throw AppError.conflict(
+      `You already have an appointment at ${rows[0].time} with ${rows[0].doctor_name} that overlaps this time`
+    );
   }
 }
 
@@ -177,7 +184,7 @@ export async function bookAppointment(user, { doctorId, date, slotTime, reason, 
   const doctor = await getBookableDoctor(doctorId);   // R9
   await assertBookableDate(date);                     // R2: not past, not too far ahead
   await assertSlotFree(doctor, date, slotTime);       // R2 + R1
-  await assertPatientFree(targetPatientId, date, slotTime); // R3
+  await assertPatientFree(targetPatientId, date, slotTime, doctor.slot_duration_minutes); // R3
 
   // If two patients pass the checks above at the same moment, the partial
   // UNIQUE index uq_appointments_doctor_slot lets only one INSERT succeed;
@@ -289,7 +296,7 @@ export async function rescheduleAppointment(id, user, { date, slotTime }) {
     const doctor = await getBookableDoctor(appt.doctor_id, client); // R9 (doctor may have gone on leave)
     await assertBookableDate(date);
     await assertSlotFree(doctor, date, slotTime, client);
-    await assertPatientFree(appt.patient_id, date, slotTime, appt.id, client);
+    await assertPatientFree(appt.patient_id, date, slotTime, doctor.slot_duration_minutes, appt.id, client);
 
     await client.query(
       'UPDATE appointments SET appointment_date = $1, slot_time = $2 WHERE id = $3',
@@ -317,6 +324,11 @@ export async function updateStatus(id, user, { status }) {
     if (rows[0].is_future_day) {
       throw AppError.badRequest('Cannot mark a future appointment as completed or no-show');
     }
+    // A patient may come early, so COMPLETED is fine before the slot time.
+    // NO_SHOW means "didn't turn up", which can't be known before the slot starts.
+    if (status === 'NO_SHOW' && appt.in_future) {
+      throw AppError.badRequest(`Cannot mark a no-show before the slot time (${appt.slot_time.slice(0, 5)})`);
+    }
 
     await client.query('UPDATE appointments SET status = $1 WHERE id = $2', [status, id]);
   });
@@ -335,6 +347,7 @@ export async function getQueue(user, { date, doctorId }) {
 
   const { rows } = await query(
     `SELECT a.id, TO_CHAR(a.slot_time, 'HH24:MI') AS slot_time, a.reason, a.status,
+            (a.appointment_date + a.slot_time) <= LOCALTIMESTAMP AS has_started,
             a.patient_id, pu.name AS patient_name, pu.phone AS patient_phone,
             pt.gender, pt.blood_group, pt.allergies,
             DATE_PART('year', AGE(pt.date_of_birth))::INT AS age,
@@ -365,6 +378,7 @@ export async function getQueue(user, { date, doctorId }) {
       appointmentId: r.id,
       slotTime: r.slot_time,
       status: r.status,
+      hasStarted: r.has_started, // No-show is allowed only once the slot has started
       reason: r.reason,
       prescriptionId: r.prescription_id,
       patient: {

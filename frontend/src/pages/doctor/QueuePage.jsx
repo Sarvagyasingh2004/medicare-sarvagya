@@ -113,7 +113,12 @@ export default function QueuePage() {
                           <Button size="sm" icon={CheckCircle2} loading={busyId === q.appointmentId} onClick={() => setStatus(q, 'COMPLETED')}>
                             Complete
                           </Button>
-                          <Button size="sm" variant="secondary" icon={UserX} disabled={busyId === q.appointmentId} onClick={() => setNoShow(q)}>
+                          <Button
+                            size="sm" variant="secondary" icon={UserX}
+                            disabled={busyId === q.appointmentId || !q.hasStarted}
+                            title={q.hasStarted ? undefined : `Available from ${q.slotTime}`}
+                            onClick={() => setNoShow(q)}
+                          >
                             No-show
                           </Button>
                         </>

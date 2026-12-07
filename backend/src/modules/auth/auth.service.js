@@ -7,6 +7,7 @@ import { AppError } from '../../utils/AppError.js';
 import { camelizeRow } from '../../utils/case.js';
 import { buildUpdate } from '../../utils/sql.js';
 import { signToken } from '../../middlewares/auth.js';
+import { SCHEDULE_FIELDS, assertScheduleKeepsBookings } from '../doctors/doctors.service.js';
 
 // Used when the email doesn't exist, so a login with an unknown email takes
 // the same time as one with a wrong password. Otherwise an attacker could
@@ -170,6 +171,9 @@ export async function updateMe(currentUser, data) {
         `UPDATE ${table} SET ${profileUpdate.setClause} WHERE user_id = $${profileUpdate.values.length + 1}`,
         [...profileUpdate.values, currentUser.id]
       );
+      if (currentUser.role === 'DOCTOR' && SCHEDULE_FIELDS.some((f) => data[f] !== undefined)) {
+        await assertScheduleKeepsBookings(client, currentUser.doctorId);
+      }
     }
   });
 

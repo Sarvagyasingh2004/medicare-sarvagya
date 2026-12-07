@@ -26,6 +26,18 @@ assert('her slots come from her timings (09:00-12:00, 30 min = 6 slots)', !slots
 console.log('--- EDIT / DEACTIVATE DOCTOR (R9)');
 r = check('change fee 700 -> 950', await call('PATCH', `/admin/doctors/${docId}`, A, { consultationFee: 950 }), 200);
 r = await call('GET', `/doctors/${docId}`, P); assert('patient sees new fee immediately (no hard-coded data)', r.data.consultationFee === 950);
+console.log('--- TIMINGS CHANGE vs BOOKED VISITS (R1/R2)');
+// Dr Nair: 09:00-12:00, 30-min slots, off on Sunday. Book 09:30 on a working day.
+const nairDay = new Date(`${ist(2)}T00:00:00Z`).getUTCDay() === 0 ? ist(3) : ist(2);
+const nb = check('Priya books Dr Nair 09:30', await call('POST', '/appointments', P, { doctorId: docId, date: nairDay, slotTime: '09:30', reason: 'Checkup' }), 201);
+check('20-min slots would strand 09:30 -> blocked', await call('PATCH', `/admin/doctors/${docId}`, A, { slotDurationMinutes: 20 }), 409, 'would not fit the new timings');
+check('start at 10:00 would strand 09:30 -> blocked', await call('PATCH', `/admin/doctors/${docId}`, A, { startTime: '10:00' }), 409, 'would not fit');
+check('doctor edits own timings the same way -> blocked', await call('PATCH', '/auth/me', DN, { slotDurationMinutes: 20 }), 409, 'would not fit');
+check('15-min slots keep 09:30 on the grid -> allowed', await call('PATCH', `/admin/doctors/${docId}`, A, { slotDurationMinutes: 15 }), 200);
+check('back to 30-min slots', await call('PATCH', `/admin/doctors/${docId}`, A, { slotDurationMinutes: 30 }), 200);
+check('cancel the test booking', await call('PATCH', `/appointments/${nb.data.id}/cancel`, P), 200);
+check('after cancelling, 20-min slots are allowed', await call('PATCH', `/admin/doctors/${docId}`, A, { slotDurationMinutes: 20 }), 200);
+check('and back to 30', await call('PATCH', `/admin/doctors/${docId}`, A, { slotDurationMinutes: 30 }), 200);
 check('end before existing start (DB check)', await call('PATCH', `/admin/doctors/${docId}`, A, { endTime: '08:00' }), 400, 'Start time must be before end time');
 check('email taken by another user', await call('PATCH', `/admin/doctors/${docId}`, A, { email: 'priya@medicare.in' }), 409);
 r = check('Dr Rao isAvailable=false', await call('PATCH', '/admin/doctors/1', A, { isAvailable: false }), 200, 'upcoming appointment');

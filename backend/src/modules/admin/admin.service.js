@@ -8,6 +8,7 @@ import { getPagination, buildMeta } from '../../utils/pagination.js';
 import { camelizeRow } from '../../utils/case.js';
 import { toCsv } from '../../utils/csv.js';
 import { WEEKDAYS } from '../../config/constants.js';
+import { SCHEDULE_FIELDS, assertScheduleKeepsBookings } from '../doctors/doctors.service.js';
 
 // Small helper to build WHERE clauses with numbered parameters
 function whereBuilder() {
@@ -161,6 +162,7 @@ export async function updateDoctor(id, data) {
     if (docUpd.values.length) {
       // chk_doctors_timings in the DB rejects start >= end even when only one side changes
       await client.query(`UPDATE doctors SET ${docUpd.setClause} WHERE id = $${docUpd.values.length + 1}`, [...docUpd.values, id]);
+      if (SCHEDULE_FIELDS.some((f) => data[f] !== undefined)) await assertScheduleKeepsBookings(client, id);
     }
   });
   return getDoctor(id);

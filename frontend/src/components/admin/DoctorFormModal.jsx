@@ -84,7 +84,8 @@ export default function DoctorFormModal({ doctor, onClose, onSaved }) {
     } catch (err) {
       const fields = getFieldErrors(err);
       Object.entries(fields).forEach(([f, message]) => setError(f, { message }));
-      if (err.response?.status === 409) setError('email', { message: getErrorMessage(err) });
+      // 409 is either "email already registered" or "timings would strand booked visits"
+      if (err.response?.status === 409 && /email|registered/i.test(getErrorMessage(err))) setError('email', { message: getErrorMessage(err) });
       else if (!Object.keys(fields).length) setError('root', { message: getErrorMessage(err) });
     }
   };

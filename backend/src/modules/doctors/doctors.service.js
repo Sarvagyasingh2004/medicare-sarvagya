@@ -242,6 +242,44 @@ export async function getDoctorSlots(doctorId, date, currentUser) {
   };
 }
 
+// Fields that decide which slots a doctor has
+export const SCHEDULE_FIELDS = ['startTime', 'endTime', 'slotDurationMinutes', 'weeklyOff'];
+
+/**
+ * R1/R2 after a timings change: every upcoming confirmed visit must still be a
+ * real slot (inside the hours, on the slot grid, not on the weekly off).
+ * Otherwise a visit booked at 10:30 with 30-minute slots would sit between the
+ * new 20-minute slots 10:20 and 10:40, and both could be booked on top of it.
+ *
+ * Call it INSIDE the transaction, AFTER the UPDATE: it reads the new values,
+ * and a failure rolls the change back.
+ */
+export async function assertScheduleKeepsBookings(client, doctorId) {
+  const { rows } = await client.query(
+    `SELECT COUNT(*)::INT AS n, TO_CHAR(MIN(a.appointment_date), 'DD Mon YYYY') AS first_date
+       FROM appointments a
+       JOIN doctors d ON d.id = a.doctor_id
+      WHERE a.doctor_id = $1
+        AND a.status = 'CONFIRMED'
+        AND a.appointment_date + a.slot_time > LOCALTIMESTAMP
+        AND NOT (
+              a.slot_time >= d.start_time
+          AND a.appointment_date + a.slot_time + make_interval(mins => d.slot_duration_minutes)
+                <= a.appointment_date + d.end_time
+          AND (EXTRACT(EPOCH FROM (a.slot_time - d.start_time))::INT / 60) % d.slot_duration_minutes = 0
+          AND (d.weekly_off IS NULL OR EXTRACT(DOW FROM a.appointment_date)::INT <> d.weekly_off)
+        )`,
+    [doctorId]
+  );
+  const { n, first_date: firstDate } = rows[0];
+  if (n > 0) {
+    throw AppError.conflict(
+      `${n} upcoming appointment(s) would not fit the new timings (first on ${firstDate}). ` +
+      'Reschedule or cancel them first, then change the timings.'
+    );
+  }
+}
+
 /**
  * R2: a date can be booked only from today up to MAX_BOOKING_DAYS_AHEAD.
  * Exported because the appointments module uses the same rule.

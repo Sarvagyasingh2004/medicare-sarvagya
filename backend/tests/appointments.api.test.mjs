@@ -1,4 +1,4 @@
-// API tests for the appointment rules (R1, R2, R3, R6, R9) - 55 checks.
+// API tests for the appointment rules (R1, R2, R3, R6, R9) - 56 checks.
 //
 // How to run (it changes data, so start from a fresh database):
 //   1. npm run db:reset
@@ -54,6 +54,7 @@ console.log('   ', JSON.stringify(b1.data).slice(0, 200));
 check('R1 Rahul books the same slot', await call('POST', '/appointments', R, { doctorId: 1, date: BK, slotTime: '11:00', reason: 'BP check' }), 409, 'Slot already booked');
 check('R1 Priya books same slot again', await call('POST', '/appointments', P, { doctorId: 1, date: BK, slotTime: '11:00', reason: 'again' }), 409, 'Slot already booked');
 check('R3 Priya books Dr Kapoor at same time', await call('POST', '/appointments', P, { doctorId: 2, date: BK, slotTime: '11:00', reason: 'Skin rash' }), 409, 'already have an appointment');
+check('R3 overlap: Dr Rao 11:00-11:30 blocks Dr Mehta 11:20 (20-min slots)', await call('POST', '/appointments', P, { doctorId: 5, date: BK, slotTime: '11:20', reason: 'Fever' }), 409, 'overlaps');
 if (PASSED) check(`R2 slot already passed today (${PASSED})`, await call('POST', '/appointments', P, { doctorId: 1, date: T, slotTime: PASSED, reason: 'Checkup' }), 400, 'already passed');
 else skip('R2 slot already passed today', `no free slot has passed yet at ${nowHM}`);
 check('R2 past date', await call('POST', '/appointments', P, { doctorId: 1, date: YEST, slotTime: '11:00', reason: 'Checkup' }), 400, 'past date');
@@ -119,7 +120,10 @@ const q = check("Dr Rao's queue today", await call('GET', '/appointments/queue',
 console.log('    ', JSON.stringify(q.data.summary), q.data.queue.map((x) => `${x.queueNumber}. ${x.slotTime} ${x.patient.name} (${x.patient.age}y, allergies: ${x.patient.allergies ?? '-'}) ${x.status}`).join(' | '));
 check('Dr Rao marks #1 COMPLETED', await call('PATCH', '/appointments/1/status', DR, { status: 'COMPLETED' }), 200, 'completed');
 check('mark #1 again', await call('PATCH', '/appointments/1/status', DR, { status: 'NO_SHOW' }), 400, 'already completed');
-check('Dr Rao marks #2 NO_SHOW', await call('PATCH', '/appointments/2/status', DR, { status: 'NO_SHOW' }), 200, 'no-show');
+// No-show only once the slot has started (#2 is today 10:30)
+const seeded2 = (await call('GET', '/appointments/2', A)).data;
+if (seeded2.slotTime < nowHM) check('Dr Rao marks #2 NO_SHOW', await call('PATCH', '/appointments/2/status', DR, { status: 'NO_SHOW' }), 200, 'no-show');
+else check(`#2 NO_SHOW before its slot (${seeded2.slotTime}) refused`, await call('PATCH', '/appointments/2/status', DR, { status: 'NO_SHOW' }), 400, 'before the slot time');
 check('Dr Rao marks tomorrow #22', await call('PATCH', '/appointments/22/status', DR, { status: 'COMPLETED' }), 400, 'future');
 check("Dr Kapoor marks Dr Rao's #3", await call('PATCH', '/appointments/3/status', DK, { status: 'COMPLETED' }), 403);
 check('patient marks status', await call('PATCH', '/appointments/3/status', P, { status: 'COMPLETED' }), 403);

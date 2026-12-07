@@ -102,7 +102,9 @@ Rules: deactivated doctors are hidden from search and return `404` to patients (
 | R1 Slot already taken (also guarded by a partial UNIQUE index, so simultaneous bookings can't both win) | `409 Slot already booked, please pick another` |
 | R2 Past date / passed time / weekly off / outside timings / not on the slot grid / > 60 days ahead | `400 Invalid date…` / `400 Invalid slot…` |
 | R3 Cancel/reschedule a completed, no-show, cancelled or already-passed appointment | `400` |
-| R3 Patient already has an appointment at that time (any doctor) | `409 You already have an appointment at this time with …` |
+| R3 Patient already has an overlapping appointment (any doctor, any slot length) | `409 You already have an appointment at 10:30 with … that overlaps this time` |
+| Doctor marks NO_SHOW before the slot time (COMPLETED early is allowed: patients can come early) | `400 Cannot mark a no-show before the slot time (12:00)` |
+| Doctor timings change would strand upcoming visits (admin `PATCH /admin/doctors/:id` or doctor `PATCH /auth/me`) | `409 N upcoming appointment(s) would not fit the new timings …` |
 | R6 Patient/doctor accessing someone else's appointment | `403` (lists are always scoped to the logged-in user) |
 | R9 Booking or rescheduling with a deactivated doctor | `400 … is not accepting appointments` |
 | Marking a future-day appointment completed/no-show | `400` |
